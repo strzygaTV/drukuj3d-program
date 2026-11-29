@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
     private boolean offline = false;
 
     public class Most {
-        @JavascriptInterface public String wersja() { return "1.5.9"; }
+        @JavascriptInterface public String wersja() { return "1.5.10"; }
         /** Znacznik apek zbudowanych od startu serwisu (2026112134). */
         @JavascriptInterface public String kanal() { return "2026112134"; }
         /** Numer wersji aplikacji – strona porównuje go z najnowszym wydaniem i proponuje aktualizację. */
