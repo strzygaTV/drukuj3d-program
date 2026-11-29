@@ -1,0 +1,4 @@
+{
+ "apka5": {"wl": true, "kod": "APKA5", "proc": 5, "limit": 50, "od": "2026-12-01", "do": "2026-12-17", "bezTech": true, "kat": ["druk", "litery", "kaseton", "witraz", "lampa", "skan"]},
+ "wigilia": {"wl": true, "n": 10, "zajete": 0, "od": "2026-12-01", "do": "2026-12-24", "pasekOd": "2026-12-10", "terminy": {"kaseton": "2026-12-01", "litery": "2026-12-07", "lampa": "2026-12-10", "druk": "2026-12-15"}}
+}

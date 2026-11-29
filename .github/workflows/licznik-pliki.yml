@@ -1,0 +1,20 @@
+name: Licznik – pliki techniczne (bez danych osobowych)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/licznik-pliki.yml' ]
+permissions:
+  contents: write
+jobs:
+  pliki:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pliki licznika w wydaniu „licznik” (GitHub liczy ich pobrania)
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          echo ok > wejscie.txt
+          gh release view licznik >/dev/null 2>&1 || gh release create licznik wejscie.txt --title "Licznik wejść na stronę" --notes "Plik techniczny – nie usuwać." --latest=false
+          for n in apka-start apka-dzien apka-zapytanie apka-kopia strona-zapytanie strona-kopia; do
+            gh release view licznik --json assets -q '.assets[].name' | grep -qx "$n.txt" || { echo ok > $n.txt; gh release upload licznik $n.txt; }
+          done
