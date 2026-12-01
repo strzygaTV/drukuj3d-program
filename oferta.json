@@ -1,5 +1,5 @@
 {
- "aktualizacja": "2026-12-01T08:21:48.772Z",
+ "aktualizacja": "2026-12-01T08:23:00.899Z",
  "filamenty": [
   {
    "id": "mw3bjo8wjq0re",
@@ -192,8 +192,8 @@
   },
   {
    "id": "mx09rxbkjwlse",
-   "nazwa": "Petg Black Matte",
-   "typ": "PLA",
+   "nazwa": "Pla Black Matte",
+   "typ": "PLA Matte",
    "kolor": "#ffffff",
    "wyk": "mat"
   },
