@@ -1,5 +1,5 @@
 {
- "aktualizacja": "2026-12-03T09:45:23.691Z",
+ "aktualizacja": "2026-12-03T09:47:46.249Z",
  "filamenty": [
   {
    "id": "mw3bjo8wjq0re",
@@ -219,5 +219,19 @@
   "fb": "https://www.facebook.com/profile.php?id=61596449963210",
   "yt": "https://www.youtube.com/@drukuj3d.bydgoszcz",
   "miasto": "Bydgoszcz"
+ },
+ "odb": {
+  "t": "d3p-4y3b091d282x040p2125",
+  "k": {
+   "alg": "RSA-OAEP-256",
+   "e": "AQAB",
+   "ext": true,
+   "key_ops": [
+    "encrypt"
+   ],
+   "kty": "RSA",
+   "n": "5NH89K7W8tP1325E98A9hgl1KCmln4HOZhRj_OqNPTCVty8TLq-yJIGCm4uh2Zrbi9_ZcRnLi8hh06R1MiqW91MCtur2W0BRqv9M_EUMr1jFe5qKBtHpu1oTNF8q5rFDFWoqcrswjzkrMrmtn8QyRBemHt0CVEynKkHM7YXcOgZwEJK1ItSkhHVLhmuV5Xf9WsBO85OVRkKo9UwqyAgZeZvtAtWf-d1e-fn_3j70pmRqs-0L_enrEu5ZK1DaUmF7sKqd9zo3xZu595kfA8o0GCGebrqsFlg9oDq8jOdBkwXBrFZr_lxqCem_NlOAaBLUpb8MLed22r170lQRYWGcmQ"
+  },
+  "e": "drukuj3dmtw@proton.me"
  }
 }
