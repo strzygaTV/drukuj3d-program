@@ -15,6 +15,6 @@ jobs:
         run: |
           echo ok > wejscie.txt
           gh release view licznik >/dev/null 2>&1 || gh release create licznik wejscie.txt --title "Licznik wejść na stronę" --notes "Plik techniczny – nie usuwać." --latest=false
-          for n in apka-start apka-dzien apka-zapytanie apka-kopia strona-zapytanie strona-kopia; do
+          for n in apka-start apka-dzien apka-zapytanie apka-kopia strona-zapytanie strona-kopia wycena-druk wycena-litery wycena-kaseton wycena-witraz wycena-lampa wycena-skan wycena-katalog; do
             gh release view licznik --json assets -q '.assets[].name' | grep -qx "$n.txt" || { echo ok > $n.txt; gh release upload licznik $n.txt; }
           done
