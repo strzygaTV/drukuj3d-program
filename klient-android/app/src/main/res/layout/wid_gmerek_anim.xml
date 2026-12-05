@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.5.39: animowany gmerek (głowica drukuje warstwy) – klatki z narzedzia/widzety/klatki_gmerka.py. Nie edytuj ręcznie. -->
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/gAnim"
+    android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:autoStart="true" android:flipInterval="150">
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g00" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g00" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g00" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g01" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g02" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g03" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g04" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g05" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g06" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g07" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g08" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g09" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g10" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g11" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g12" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g13" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g14" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g15" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g16" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g17" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g18" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g19" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g20" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g21" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/wid_g22" android:contentDescription="DRUKUJ 3D" />
+</ViewFlipper>

@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1.5.36: widget klienta – kafle ofert (te same tajemnicze grafiki co w apce) i szybka wycena. Bez danych, bez internetu. -->
+<!-- 1.5.36: widget klienta – kafle ofert (te same tajemnicze grafiki co w apce) i szybka wycena.
+     1.5.39: animowany gmerek, karuzela promocji i nowości (publiczne komunikaty.json / promocja.json), kontakt jednym dotknięciem. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/kRoot" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@drawable/wid_tlo" android:clipToOutline="true" android:padding="12dp">
     <LinearLayout android:id="@+id/kGora" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="2dp">
-        <ImageView android:layout_width="wrap_content" android:layout_height="16dp" android:adjustViewBounds="true" android:src="@drawable/wid_logo" android:contentDescription="DRUKUJ 3D" />
+        <include layout="@layout/wid_gmerek_anim" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="13dp" android:layout_marginStart="5dp" android:adjustViewBounds="true" android:src="@drawable/wid_napis" android:contentDescription="DRUKUJ 3D" />
         <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-        <TextView android:id="@+id/kPyt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Co dziś wydrukujemy?" android:textColor="#FF8FB0FF" android:textSize="11sp" android:maxLines="1" />
+        <TextView android:id="@+id/kPyt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="de3de.pl" android:textColor="#FF8FB0FF" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
     </LinearLayout>
+    <ViewFlipper android:id="@+id/kPromo" android:layout_width="match_parent" android:layout_height="74dp" android:layout_marginTop="8dp"
+        android:autoStart="true" android:flipInterval="5500" android:inAnimation="@android:anim/fade_in" android:outAnimation="@android:anim/fade_out" android:visibility="gone" />
     <LinearLayout android:id="@+id/kRz1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="9dp" android:orientation="horizontal">
         <FrameLayout android:id="@+id/k1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:background="@drawable/wid_kafel_cien" android:clipToOutline="true">
             <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/wid_druk" android:contentDescription="Druk z pliku" />
@@ -44,6 +48,9 @@
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal" android:gravity="center_vertical">
         <TextView android:id="@+id/kWyc" android:layout_width="wrap_content" android:layout_height="36dp" android:paddingHorizontal="16dp" android:gravity="center" android:background="@drawable/wid_przycisk_gl" android:text="Wyceń wydruk →" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:gravity="end" android:text="de3de.pl · wizualizacje" android:textColor="#778FA3C8" android:textSize="10sp" android:maxLines="1" />
+        <TextView android:id="@+id/kWiz" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="zdjęcia to wizualizacje" android:textColor="#778FA3C8" android:textSize="9.5sp" android:maxLines="2" />
+        <TextView android:id="@+id/kTel" android:layout_width="36dp" android:layout_height="36dp" android:gravity="center" android:background="@drawable/wid_przycisk" android:text="📞" android:textSize="15sp" android:contentDescription="Zadzwoń" />
+        <TextView android:id="@+id/kWa" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="5dp" android:gravity="center" android:background="@drawable/wid_przycisk" android:text="💬" android:textSize="15sp" android:contentDescription="WhatsApp" />
+        <TextView android:id="@+id/kMail" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="5dp" android:gravity="center" android:background="@drawable/wid_przycisk" android:text="✉" android:textColor="#FFE6ECFA" android:textSize="16sp" android:contentDescription="E-mail" />
     </LinearLayout>
 </LinearLayout>

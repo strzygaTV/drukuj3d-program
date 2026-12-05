@@ -115,6 +115,13 @@ public class MainActivity extends Activity {
         web.loadUrl(ONLINE + sekcja(getIntent()));
     }
 
+    /** 1.5.39: przy otwarciu apki widget dociąga świeże promocje (jeśli jest na ekranie; najwyżej co 10 min) */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        try { WidzetKlient.odswiez(this, false, null); } catch (Exception ignored) { }
+    }
+
     /** 1.5.36: kafle widgetu otwierają konkretną ofertę (de3de.pl/#litery itp.). Tylko małe litery – nic innego nie wchodzi do adresu. */
     private static String sekcja(Intent i) {
         String s = i != null ? i.getStringExtra("sekcja") : null;
