@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.5.36: widget klienta – kafle ofert (te same tajemnicze grafiki co w apce) i szybka wycena. Bez danych, bez internetu. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/kRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/wid_tlo" android:clipToOutline="true" android:padding="12dp">
+    <LinearLayout android:id="@+id/kGora" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="2dp">
+        <ImageView android:layout_width="wrap_content" android:layout_height="16dp" android:adjustViewBounds="true" android:src="@drawable/wid_logo" android:contentDescription="DRUKUJ 3D" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <TextView android:id="@+id/kPyt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Co dziś wydrukujemy?" android:textColor="#FF8FB0FF" android:textSize="11sp" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/kRz1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="9dp" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/k1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:background="@drawable/wid_kafel_cien" android:clipToOutline="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/wid_druk" android:contentDescription="Druk z pliku" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wid_kafel_cien" android:scaleType="fitXY" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="8dp" android:text="Druk z pliku" android:textColor="#FFF2F5FF" android:textSize="12sp" android:textStyle="bold" android:maxLines="2" android:shadowColor="#CC000000" android:shadowRadius="6" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/k2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="6dp" android:background="@drawable/wid_kafel_cien" android:clipToOutline="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/wid_led" android:contentDescription="Litery LED" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wid_kafel_cien" android:scaleType="fitXY" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="8dp" android:text="Litery LED" android:textColor="#FFF2F5FF" android:textSize="12sp" android:textStyle="bold" android:maxLines="2" android:shadowColor="#CC000000" android:shadowRadius="6" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/k3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="6dp" android:background="@drawable/wid_kafel_cien" android:clipToOutline="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/wid_neon" android:contentDescription="Kasetony i neony" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wid_kafel_cien" android:scaleType="fitXY" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="8dp" android:text="Kasetony i neony" android:textColor="#FFF2F5FF" android:textSize="12sp" android:textStyle="bold" android:maxLines="2" android:shadowColor="#CC000000" android:shadowRadius="6" />
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/kRz2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/k4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:background="@drawable/wid_kafel_cien" android:clipToOutline="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/wid_witraz" android:contentDescription="Witraże 3D" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wid_kafel_cien" android:scaleType="fitXY" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="8dp" android:text="Witraże 3D" android:textColor="#FFF2F5FF" android:textSize="12sp" android:textStyle="bold" android:maxLines="2" android:shadowColor="#CC000000" android:shadowRadius="6" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/k5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="6dp" android:background="@drawable/wid_kafel_cien" android:clipToOutline="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/wid_lampa" android:contentDescription="Lampy 3D" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wid_kafel_cien" android:scaleType="fitXY" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="8dp" android:text="Lampy 3D" android:textColor="#FFF2F5FF" android:textSize="12sp" android:textStyle="bold" android:maxLines="2" android:shadowColor="#CC000000" android:shadowRadius="6" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/k6" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="6dp" android:background="@drawable/wid_kafel_cien" android:clipToOutline="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/wid_skan" android:contentDescription="Skan 3D" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wid_kafel_cien" android:scaleType="fitXY" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="8dp" android:text="Skan 3D" android:textColor="#FFF2F5FF" android:textSize="12sp" android:textStyle="bold" android:maxLines="2" android:shadowColor="#CC000000" android:shadowRadius="6" />
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/kWyc" android:layout_width="wrap_content" android:layout_height="36dp" android:paddingHorizontal="16dp" android:gravity="center" android:background="@drawable/wid_przycisk_gl" android:text="Wyceń wydruk →" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:gravity="end" android:text="de3de.pl · wizualizacje" android:textColor="#778FA3C8" android:textSize="10sp" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

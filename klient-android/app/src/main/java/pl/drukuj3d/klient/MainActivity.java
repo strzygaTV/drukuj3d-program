@@ -16,7 +16,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /**
- * DRUKUJ 3D – aplikacja dla klientów (wersja 1.5.27). Pokazuje stronę z cennikiem i wyceną.
+ * DRUKUJ 3D – aplikacja dla klientów (wersja 1.5.36). Pokazuje stronę z cennikiem i wyceną.
  * Najpierw próbuje wersji z internetu (zawsze aktualna), a bez sieci otwiera kopię zapisaną w aplikacji.
  * Uprawnienia: tylko INTERNET. Żadnych danych właściciela.
  */
@@ -92,11 +92,11 @@ public class MainActivity extends Activity {
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-                if (r.isForMainFrame() && !offline) { offline = true; v.loadUrl(OFFLINE); }
+                if (r.isForMainFrame() && !offline) { offline = true; v.loadUrl(OFFLINE + sekcja(getIntent())); }
             }
             @Override
             public void onReceivedHttpError(WebView v, WebResourceRequest r, android.webkit.WebResourceResponse resp) {
-                if (r.isForMainFrame() && !offline) { offline = true; v.loadUrl(OFFLINE); }
+                if (r.isForMainFrame() && !offline) { offline = true; v.loadUrl(OFFLINE + sekcja(getIntent())); }
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -112,7 +112,23 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.loadUrl(ONLINE);
+        web.loadUrl(ONLINE + sekcja(getIntent()));
+    }
+
+    /** 1.5.36: kafle widgetu otwierają konkretną ofertę (de3de.pl/#litery itp.). Tylko małe litery – nic innego nie wchodzi do adresu. */
+    private static String sekcja(Intent i) {
+        String s = i != null ? i.getStringExtra("sekcja") : null;
+        return (s != null && s.matches("[a-z]{2,20}")) ? "#" + s : "";
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String h = sekcja(intent);
+        if (web != null && !h.isEmpty()) {
+            if (offline) web.loadUrl(OFFLINE + h);
+            else web.evaluateJavascript("location.hash='" + h.substring(1) + "'", null);
+        }
     }
 
     @Override

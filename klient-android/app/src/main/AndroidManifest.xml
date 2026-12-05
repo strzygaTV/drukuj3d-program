@@ -3,8 +3,13 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application android:label="DRUKUJ 3D" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@style/Start">
-        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity>
+        <!-- 1.5.36: widget z ofertą na ekranie głównym (bez danych, bez dodatkowych uprawnień) -->
+        <receiver android:name=".WidzetKlient" android:exported="false" android:label="DRUKUJ 3D – oferta">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widzet_kl_info" />
+        </receiver>
     </application>
 </manifest>
