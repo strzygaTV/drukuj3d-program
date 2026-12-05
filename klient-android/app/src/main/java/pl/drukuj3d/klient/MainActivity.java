@@ -16,7 +16,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /**
- * DRUKUJ 3D – aplikacja dla klientów (wersja 1.5.3). Pokazuje stronę z cennikiem i wyceną.
+ * DRUKUJ 3D – aplikacja dla klientów (wersja 1.5.27). Pokazuje stronę z cennikiem i wyceną.
  * Najpierw próbuje wersji z internetu (zawsze aktualna), a bez sieci otwiera kopię zapisaną w aplikacji.
  * Uprawnienia: tylko INTERNET. Żadnych danych właściciela.
  */
@@ -36,12 +36,35 @@ public class MainActivity extends Activity {
         @JavascriptInterface public long kod() {
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode(); } catch (Exception e) { return 0; }
         }
+        /** 1.5.27: kolor pasków systemowych zgodny ze skórką strony (jasna/ciemna). Przyjmuje tylko #RRGGBB. */
+        @JavascriptInterface public void pasek(final String kolor) {
+            if (kolor == null || !kolor.matches("#[0-9A-Fa-f]{6}")) return;
+            runOnUiThread(() -> ustawPasek(Color.parseColor(kolor)));
+        }
+    }
+
+    private void ustawPasek(int c) {
+        try {
+            getWindow().setStatusBarColor(c);
+            getWindow().setNavigationBarColor(c);
+            boolean jasny = (0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)) > 150;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                int m = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                android.view.WindowInsetsController ic = getWindow().getInsetsController();
+                if (ic != null) ic.setSystemBarsAppearance(jasny ? m : 0, m);
+            } else {
+                int f = getWindow().getDecorView().getSystemUiVisibility();
+                int m = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (android.os.Build.VERSION.SDK_INT >= 26 ? android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+                getWindow().getDecorView().setSystemUiVisibility(jasny ? (f | m) : (f & ~m));
+            }
+            if (web != null) web.setBackgroundColor(c);
+        } catch (Exception ignored) { }
     }
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        getWindow().setStatusBarColor(Color.parseColor("#111316")); // po starcie pasek w kolorze aplikacji
+        getWindow().setStatusBarColor(Color.parseColor("#0B0D12")); // po starcie pasek w kolorze aplikacji (strona zmienia go przez KlientApp.pasek)
         web = new WebView(this);
         web.setBackgroundColor(Color.BLACK);
         setContentView(web);
