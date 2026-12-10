@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.7.4: animowany gmerek (głowica drukuje warstwy) – klatki z narzedzia/widzety/klatki_gmerka.py --duze. Nie edytuj ręcznie. -->
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item android:drawable="@drawable/wid_g00" android:duration="600" />
+    <item android:drawable="@drawable/wid_g01" android:duration="170" />
+    <item android:drawable="@drawable/wid_g02" android:duration="170" />
+    <item android:drawable="@drawable/wid_g03" android:duration="170" />
+    <item android:drawable="@drawable/wid_g04" android:duration="170" />
+    <item android:drawable="@drawable/wid_g05" android:duration="170" />
+    <item android:drawable="@drawable/wid_g06" android:duration="170" />
+    <item android:drawable="@drawable/wid_g07" android:duration="170" />
+    <item android:drawable="@drawable/wid_g08" android:duration="170" />
+    <item android:drawable="@drawable/wid_g09" android:duration="170" />
+    <item android:drawable="@drawable/wid_g10" android:duration="170" />
+    <item android:drawable="@drawable/wid_g11" android:duration="170" />
+    <item android:drawable="@drawable/wid_g12" android:duration="170" />
+    <item android:drawable="@drawable/wid_g13" android:duration="170" />
+    <item android:drawable="@drawable/wid_g14" android:duration="170" />
+    <item android:drawable="@drawable/wid_g15" android:duration="170" />
+    <item android:drawable="@drawable/wid_g16" android:duration="170" />
+    <item android:drawable="@drawable/wid_g17" android:duration="170" />
+    <item android:drawable="@drawable/wid_g18" android:duration="170" />
+    <item android:drawable="@drawable/wid_g19" android:duration="170" />
+    <item android:drawable="@drawable/wid_g20" android:duration="170" />
+    <item android:drawable="@drawable/wid_g21" android:duration="170" />
+    <item android:drawable="@drawable/wid_g22" android:duration="5000" />
+</animation-list>

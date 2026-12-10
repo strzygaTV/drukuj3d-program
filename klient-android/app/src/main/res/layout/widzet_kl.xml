@@ -5,8 +5,11 @@
     android:id="@+id/kRoot" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@drawable/wid_tlo" android:clipToOutline="true" android:padding="12dp">
     <LinearLayout android:id="@+id/kGora" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="2dp">
-        <include layout="@layout/wid_gmerek_anim" />
-        <ImageView android:layout_width="wrap_content" android:layout_height="13dp" android:layout_marginStart="5dp" android:adjustViewBounds="true" android:src="@drawable/wid_napis" android:contentDescription="DRUKUJ 3D" />
+        <!-- 1.7.4: duży, spokojny animowany gmerek (ProgressBar odtwarza animation-list także w Smart Launcherze), lekko przygaszony -->
+        <ProgressBar android:id="@+id/gAnim" android:layout_width="44dp" android:layout_height="44dp" android:minWidth="44dp" android:minHeight="44dp" android:maxWidth="44dp" android:maxHeight="44dp"
+            android:indeterminate="true" android:indeterminateOnly="true" android:indeterminateDrawable="@drawable/wid_gmerek_anim"
+            android:indeterminateTint="#D9FFFFFF" android:indeterminateTintMode="multiply" android:contentDescription="DRUKUJ 3D" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="15dp" android:layout_marginStart="7dp" android:alpha="0.85" android:adjustViewBounds="true" android:src="@drawable/wid_napis" android:contentDescription="DRUKUJ 3D" />
         <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <TextView android:id="@+id/kPyt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="de3de.pl" android:textColor="#FF8FB0FF" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
     </LinearLayout>
