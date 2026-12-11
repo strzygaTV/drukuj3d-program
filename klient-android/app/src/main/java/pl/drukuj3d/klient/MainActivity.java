@@ -87,6 +87,7 @@ public class MainActivity extends Activity {
                 if (u.startsWith(ONLINE) || u.startsWith(ONLINE_STARY) || u.startsWith("file:///android_asset/")) return false;
                 String sch = String.valueOf(r.getUrl().getScheme());
                 if (!(sch.equals("https") || sch.equals("http") || sch.equals("mailto") || sch.equals("tel"))) return true;   // inne schematy (intent:, file:, javascript:…) blokujemy
+                if (Facebook.otworz(MainActivity.this, r.getUrl())) return true;   // 1.7.7: Facebook w aplikacji FB, prosto na profilu
                 try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (ActivityNotFoundException ignored) { }
                 return true;
             }
