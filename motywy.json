@@ -1,12 +1,20 @@
 {
- "wersja": "2026-12-12",
+ "wersja": "2026-12-12b",
  "pakiety": [
+  {
+   "plik": "DRUKUJ3D-launcher.apk",
+   "nazwa": "DRUKUJ 3D Launcher (ekran główny LCD)",
+   "pkg": "pl.de3de.launcher",
+   "kod": 1,
+   "sha256": "5340b80af05d06b4f924f2977a96ba31375ca57ddcb2d164de2f4549a49e53a0",
+   "rozmiar": 49659
+  },
   {
    "pkg": "pl.de3de.tapety",
    "nazwa": "DRUKUJ 3D Tapety (z aktualizacjami)",
-   "kod": 3,
+   "kod": 4,
    "plik": "DRUKUJ3D-tapety.apk",
-   "sha256": "a0eb8508cbfa303058ad912cc9c36d95c965e55520e18d941c23d40594572f73",
+   "sha256": "e24ef4aed765323e9250ce9c870b1035ed00309d9a0909feaf676c9ebcf7f02e",
    "rozmiar": 7452986
   },
   {
