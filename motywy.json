@@ -1,0 +1,53 @@
+{
+ "wersja": "2026-12-12",
+ "pakiety": [
+  {
+   "pkg": "pl.de3de.tapety",
+   "nazwa": "DRUKUJ 3D Tapety (z aktualizacjami)",
+   "kod": 3,
+   "plik": "DRUKUJ3D-tapety.apk",
+   "sha256": "a0eb8508cbfa303058ad912cc9c36d95c965e55520e18d941c23d40594572f73",
+   "rozmiar": 7452986
+  },
+  {
+   "pkg": "pl.de3de.ikony.lcdekran",
+   "nazwa": "Ikony LCD Ekran",
+   "kod": 2,
+   "plik": "DRUKUJ3D-ikony-lcd-ekran.apk",
+   "sha256": "43c09121c6ed5bf44a4ac339eb60160f6ef755d837922155531a16150235a240",
+   "rozmiar": 75651903
+  },
+  {
+   "pkg": "pl.de3de.ikony.lcdklawisz",
+   "nazwa": "Ikony LCD Klawisz",
+   "kod": 2,
+   "plik": "DRUKUJ3D-ikony-lcd-klawisz.apk",
+   "sha256": "4895682ee0865cc2f6744aa10382b35241bcee9e01f4fc6ef7dc5cd0617f16bd",
+   "rozmiar": 55700287
+  },
+  {
+   "pkg": "pl.de3de.ikony.granat",
+   "nazwa": "Ikony Granat nocą",
+   "kod": 1,
+   "plik": "DRUKUJ3D-ikony-granat.apk",
+   "sha256": "4878dcf18b18828aebefa4f55931d3bb78dd8754e34bb952e4d5b0a9279b7c81",
+   "rozmiar": 1774878
+  },
+  {
+   "pkg": "pl.de3de.ikony.cukierek",
+   "nazwa": "Ikony Cukierek",
+   "kod": 1,
+   "plik": "DRUKUJ3D-ikony-cukierek.apk",
+   "sha256": "1f98428e43554e7e48c0fc627356c9ca6a0bdef74a04dce64c6b03ae0ad3270f",
+   "rozmiar": 1156382
+  },
+  {
+   "pkg": "pl.de3de.ikony.neon",
+   "nazwa": "Ikony Neon warstwy",
+   "kod": 1,
+   "plik": "DRUKUJ3D-ikony-neon.apk",
+   "sha256": "e61dd83b2b833629e7514c4d00bbd02c871be6762e075e866b28b786bd259cb2",
+   "rozmiar": 1549598
+  }
+ ]
+}
