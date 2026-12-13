@@ -120,7 +120,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (web != null) { web.resumeTimers(); web.onResume(); }   // 1.7.27: strona budzi się dopiero po powrocie do apki
         try { WidzetKlient.odswiez(this, false, null); } catch (Exception ignored) { }
+    }
+
+    /** 1.7.27 (oszczędzanie baterii): apka schowana = strona usypia (zegary JS, animacje, sprawdzanie) aż do powrotu. */
+    @Override
+    protected void onPause() {
+        if (web != null) { web.onPause(); web.pauseTimers(); }
+        super.onPause();
     }
 
     /** 1.5.36: kafle widgetu otwierają konkretną ofertę (de3de.pl/#litery itp.). Tylko małe litery – nic innego nie wchodzi do adresu. */
