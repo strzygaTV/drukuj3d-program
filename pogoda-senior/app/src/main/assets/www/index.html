@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b1a">
+<title>Pogoda</title>
+<link rel="stylesheet" href="leaflet-1.9.4.css">
+<link rel="stylesheet" href="pogoda.css">
+</head>
+<body>
+<header id="gora">
+  <button type="button" id="miejsce" class="miejsce" aria-label="Zmień miejscowość"><span id="miejsceN">Bydgoszcz</span><i id="miejsceIk"></i></button>
+  <div class="zegar"><b id="godz">--:--</b><span id="data"></span></div>
+</header>
+<main id="ekran">
+  <div id="start"></div>
+  <div id="status"></div>
+  <section id="teraz" class="kafel szer" style="--c1:#3fd0ff"></section>
+  <section id="uwagi"></section>
+  <section id="siatka" class="siatka"></section>
+  <h2 class="tyt">Dzisiaj i jutro</h2>
+  <section id="pory" class="siatka"></section>
+  <h2 class="tyt">Godzina po godzinie</h2>
+  <section id="godziny" class="godziny"></section>
+  <h2 class="tyt">Najbliższe dni</h2>
+  <section id="dni"></section>
+  <button type="button" id="mapaB" class="kafel szer mapaKafel" style="--c1:#5aa0ff"></button>
+  <section class="przyciski">
+    <button type="button" class="duzy" id="czytaj" style="--c1:#3fd0ff"></button>
+    <button type="button" class="duzy" id="odswiez" style="--c1:#7dffb0"></button>
+    <button type="button" class="duzy" id="ustawB" style="--c1:#ffc04a"></button>
+  </section>
+  <p class="stopka" id="stopka"></p>
+</main>
+
+<!-- mapa na cały ekran -->
+<div id="mapaOkno" class="okno" hidden>
+  <div class="oknoGora"><h2>Mapa opadów</h2><button type="button" class="zamknij" id="mapaZamknij" aria-label="Zamknij"></button></div>
+  <div class="seg" id="warstwy">
+    <button type="button" data-w="radar">Deszcz teraz</button>
+    <button type="button" data-w="opad">Deszcz – prognoza</button>
+    <button type="button" data-w="chmury">Chmury – prognoza</button>
+    <button type="button" data-w="sat">Chmury z satelity</button>
+  </div>
+  <div id="mapa" class="mapa"><div class="mapaInfo" id="mapaInfo">Ładowanie mapy…</div></div>
+  <div class="os"><button type="button" class="graj" id="graj" aria-label="Odtwórz"></button><input type="range" id="suwak" min="0" max="0" value="0" aria-label="Czas"><span id="czas">–</span></div>
+  <div class="leg" id="leg"></div>
+</div>
+
+<!-- ustawienia -->
+<div id="ustOkno" class="okno" hidden>
+  <div class="oknoGora"><h2>Ustawienia</h2><button type="button" class="zamknij" id="ustZamknij" aria-label="Zamknij"></button></div>
+  <div class="ustTresc">
+    <h3>Miejscowość</h3>
+    <div class="szukaj"><input type="search" id="szukaj" placeholder="Wpisz miejscowość…" autocomplete="off" enterkeyhint="search"><button type="button" class="duzy maly" id="szukajB" style="--c1:#3fd0ff">Szukaj</button></div>
+    <div id="wyniki"></div>
+    <div id="lista" class="lista"></div>
+    <h3>Wielkość liter</h3>
+    <div class="seg duze" id="litery">
+      <button type="button" data-r="1">Duże</button><button type="button" data-r="2">Większe</button><button type="button" data-r="3">Największe</button>
+    </div>
+    <h3>Ostrzeżenia i aktualizacje</h3>
+    <div id="stanTel" class="stanTel"></div>
+    <h3>Ekran</h3>
+    <label class="chk"><input type="checkbox" id="nieGasnie"> Ekran nie gaśnie, gdy pogoda jest otwarta</label>
+    <p class="maleInfo">Prognoza: Open-Meteo. Radar: RainViewer. Satelita: EUMETSAT. Mapa: © OpenStreetMap. Do serwisów pogodowych wysyłana jest tylko wybrana miejscowość. Oficjalne ostrzeżenia: <a href="https://meteo.imgw.pl/" target="_blank" rel="noopener">IMGW</a>.</p>
+  </div>
+</div>
+
+<div id="alarm" class="okno alarmO" hidden role="alertdialog" aria-live="assertive"></div>
+<div id="dymek" class="dymek" hidden></div>
+<script src="leaflet-1.9.4.js"></script>
+<script src="pogoda.js"></script>
+</body>
+</html>

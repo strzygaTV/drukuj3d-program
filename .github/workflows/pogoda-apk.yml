@@ -1,0 +1,64 @@
+name: Pogoda (dla seniora) – APK i aktualizacje
+# Prosta apka pogodowa pl.pogoda.senior. Wydanie „pogoda” (Pogoda.apk + pogoda.json) jest publiczne –
+# z niego apka na telefonie sama pobiera aktualizacje.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'pogoda-senior/**', '.github/workflows/pogoda-apk.yml' ]
+  schedule:
+    - cron: '17 4 * * 1'   # raz w tygodniu: odświeża klucz w pamięci podręcznej, żeby GitHub go nie usunął
+permissions:
+  contents: write
+jobs:
+  klucz-zywy:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with: { path: ~/d3klucz, key: drukuj3d-klient-klucz-v3 }
+      - run: test -f ~/d3klucz/k.jks && echo "Klucz jest." || echo "::warning::Brak klucza w pamięci podręcznej!"
+  build:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+      # ten sam klucz co apka klienta (trzymany w pamięci podręcznej GitHub Actions, nigdy w kodzie); tylko odczyt
+      - uses: actions/cache/restore@v4
+        with: { path: ~/d3klucz, key: drukuj3d-klient-klucz-v3 }
+      - name: Klucz podpisu
+        env:
+          KS_B64: ${{ secrets.DRUKUJ3D_KEYSTORE_BASE64 }}
+          KS_SEC: ${{ secrets.DRUKUJ3D_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > $RUNNER_TEMP/release.jks
+            echo "KS_PATH=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV; echo "KS_PASS=$KS_SEC" >> $GITHUB_ENV
+          elif [ -f ~/d3klucz/k.jks ]; then
+            echo "::add-mask::$(cat ~/d3klucz/h)"
+            echo "KS_PATH=$HOME/d3klucz/k.jks" >> $GITHUB_ENV; echo "KS_PASS=$(cat ~/d3klucz/h)" >> $GITHUB_ENV
+          else
+            echo "::error::Brak klucza podpisu – nie buduję (inny klucz zepsułby aktualizacje)."; exit 1
+          fi
+          echo "KS_ALIAS=drukuj3d" >> $GITHUB_ENV
+      - name: Budowa APK
+        working-directory: pogoda-senior
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release*.apk ../Pogoda.apk
+      - name: Opis wersji dla samoaktualizacji
+        run: |
+          SHA=$(sha256sum Pogoda.apk | cut -c1-64)
+          WER=$(grep -o 'versionName "[^"]*"' pogoda-senior/app/build.gradle | cut -d'"' -f2)
+          printf '{"kod":%d,"wersja":"%s","apk":"Pogoda.apk","sha":"%s"}\n' $((200 + GITHUB_RUN_NUMBER)) "$WER" "$SHA" > pogoda.json
+          cat pogoda.json
+      - name: Wydanie „pogoda”
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view pogoda >/dev/null 2>&1 || gh release create pogoda --title "Pogoda – apka dla seniora" --notes "Prosta apka pogodowa. Pobierz Pogoda.apk i zainstaluj; potem aktualizuje się sama." --latest=false
+          gh release upload pogoda Pogoda.apk pogoda.json --clobber

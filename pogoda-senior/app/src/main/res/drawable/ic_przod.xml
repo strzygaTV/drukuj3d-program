@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="22" android:translateY="22">
+        <!-- poświata słońca -->
+        <path android:strokeColor="#55FFC04A" android:strokeWidth="6" android:strokeLineCap="round"
+            android:pathData="M24,22m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+        <path android:strokeColor="#FFFFC04A" android:strokeWidth="2.6" android:strokeLineCap="round"
+            android:pathData="M24,22m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0 M24,6v4 M24,34v4 M8,22h4 M36,22h4 M12.7,10.7l2.8,2.8 M32.5,30.5l2.8,2.8 M12.7,33.3l2.8,-2.8 M32.5,13.5l2.8,-2.8" />
+        <!-- chmura -->
+        <path android:fillColor="#FF060B1A" android:strokeColor="#553FD0FF" android:strokeWidth="6"
+            android:pathData="M22,52h26a9,9 0,0 0,1.1,-17.93A12.5,12.5 0,0 0,24 34.5a9,9 0,0 0,-2 17.5z" />
+        <path android:fillColor="#FF060B1A" android:strokeColor="#FF3FD0FF" android:strokeWidth="2.6" android:strokeLineJoin="round"
+            android:pathData="M22,52h26a9,9 0,0 0,1.1,-17.93A12.5,12.5 0,0 0,24 34.5a9,9 0,0 0,-2 17.5z" />
+    </group>
+</vector>

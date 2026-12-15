@@ -1,0 +1,8 @@
+<resources>
+    <style name="Glowny" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/start</item>
+        <item name="android:statusBarColor">#060b1a</item>
+        <item name="android:navigationBarColor">#03050c</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

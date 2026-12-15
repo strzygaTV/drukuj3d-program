@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+// Osobna, prosta apka „Pogoda” dla osoby starszej. Podpis: klucz z sekretów GitHub (KS_PATH/KS_PASS/KS_ALIAS), nigdy w repozytorium.
+def ksPath = System.getenv("KS_PATH")
+android {
+    namespace 'pl.pogoda.senior'
+    compileSdk 34
+    defaultConfig {
+        applicationId "pl.pogoda.senior"
+        minSdk 26
+        targetSdk 34
+        // kod rośnie z każdą budową (200 + numer przebiegu), żeby samoaktualizacja zawsze widziała nowszą wersję
+        versionCode(200 + (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInteger())
+        versionName "1.1"
+        // skąd apka pobiera aktualizacje (publiczny adres z plikami pogoda.json i Pogoda.apk)
+        buildConfigField "String", "AKT_URL", "\"" + (System.getenv("POGODA_AKT_URL") ?: "https://github.com/strzygaTV/drukuj3d-program/releases/download/pogoda/") + "\""
+    }
+    signingConfigs {
+        release {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv("KS_PASS")
+                keyAlias System.getenv("KS_ALIAS") ?: "drukuj3d"
+                keyPassword System.getenv("KS_PASS")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksPath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
