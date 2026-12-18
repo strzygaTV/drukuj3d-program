@@ -205,3 +205,32 @@ html[data-r="3"] .dzien .dn{flex-basis:100%;flex-direction:row;gap:10px;align-it
 .stanTel .ok{color:var(--ziel)}.stanTel .nie{color:var(--zolty)}
 #start .duzy{margin-top:10px;width:100%}
 #start .uwaga{align-items:flex-start;margin-bottom:8px}
+
+/* ===== 1.2: TELEWIZOR (Google TV) – duży ekran, pilot ===== */
+html.tv{font-size:calc(var(--r) * 22px)}
+.tv body{background-attachment:scroll}
+.tv main{max-width:1500px;padding:16px 40px 40px}
+.tv #gora{padding:14px 40px}
+.tv .miejsce span{font-size:1.6rem}.tv .zegar b{font-size:2rem}.tv .zegar span{font-size:1rem}
+.tv .siatka{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tv #pory{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.tv[data-r="3"] .siatka{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.tv[data-r="3"] #pory{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tv #dni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tv #dni .dzien{margin-bottom:0}
+.tv #dni .szcz{grid-column:1/-1}
+.tv .przyciski{grid-template-columns:repeat(3,1fr)}
+.tv #teraz{display:grid;grid-template-columns:auto 1fr;gap:0 30px;align-items:center}
+.tv #teraz .trGora{grid-row:span 3}
+.tv .trIk{width:200px;height:200px}.tv .trTemp{font-size:6.5rem}
+.tv .lista,.tv #wyniki{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tv .ustTresc{max-width:1200px;margin:0 auto;width:100%}
+.tv .alarmK{width:min(900px,90vw)}
+.tv .mapa{min-height:0}
+/* wyraźne podświetlenie elementu wybranego pilotem */
+.tv :focus{outline:none}
+.tv :is(button,a,input,select,[tabindex="0"]):focus{outline:5px solid #ffc04a!important;outline-offset:4px;box-shadow:0 0 0 9px rgba(255,192,74,.25),0 0 34px rgba(255,192,74,.75)!important;position:relative;z-index:5}
+.tv .kafel:focus{transform:scale(1.035);transition:transform .15s ease}
+.tv .godz:focus{transform:scale(1.08)}
+.tv .wiecej::after{content:" (OK)";opacity:.75}
+.tv #uwagi{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}

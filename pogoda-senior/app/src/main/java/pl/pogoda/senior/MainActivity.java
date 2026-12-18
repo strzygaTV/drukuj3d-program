@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#03050c"));
         setContentView(web);
+        web.setFocusable(true); web.setFocusableInTouchMode(true); web.requestFocus();   // pilot TV: klawisze trafiają do strony
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -103,6 +104,13 @@ public class MainActivity extends Activity {
             if (!ttsGotowy || tts == null) return false;
             tts.speak(tekst, TextToSpeech.QUEUE_FLUSH, null, "pogoda");
             return true;
+        }
+        /** 1.2: telewizor (Google TV / Android TV) – apka przełącza się na sterowanie pilotem i duży ekran */
+        @JavascriptInterface
+        public boolean tv() {
+            android.app.UiModeManager um = getSystemService(android.app.UiModeManager.class);
+            return (um != null && um.getCurrentModeType() == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION)
+                    || getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK);
         }
         @JavascriptInterface
         public void wibruj() {

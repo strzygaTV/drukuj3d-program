@@ -163,13 +163,13 @@ function render(){
     kafel("#5aa0ff","Deszcz",`${pmax}%`,`szansa w ciągu 12 godzin${c.precipitation>0?`, teraz ${c.precipitation.toFixed(1).replace(".",",")} mm`:""}`,"parasol","","deszcz")+
     kafel("#3fd0ff","Wilgotność",`${Math.round(c.relative_humidity_2m||0)}%`,c.relative_humidity_2m>=85?"wilgotno":c.relative_humidity_2m<=35?"sucho":"w normie","kropla","","wilg")+
     kafel("#b8c6ff","Ciśnienie",`${ciS} <small class="jd">hPa</small>`,ciS<1000?"niskie":ciS>1025?"wysokie":"w normie","cisn","","cisn")+
-    kafel("#ffc04a","Słońce",`${hh(dl.sunrise[0])}<small class="jd"> – </small>${hh(dl.sunset[0])}`,"wschód i zachód","wschod","","sw");
+    kafel("#ffc04a","Słońce",`${hh(dl.sunrise[0])}<small class="jd"> wschód</small><br>${hh(dl.sunset[0])}<small class="jd"> zachód</small>`,"dzień trwa "+dlugDnia(dl,0),"wschod","","sw");
   /* pory dnia: dziś i jutro – rano, w dzień, wieczorem, w nocy */
   const PORY=[["Rano",8],["W dzień",13],["Wieczorem",19],["W nocy",23]], dzis=h.time[od].slice(0,10), teraz=new Date(c.time||Date.now()).getHours();
   let ps=[]; for(let dzien=0;dzien<2&&ps.length<4;dzien++){ for(const [n,g] of PORY){ if(dzien===0&&g<=teraz) continue; if(ps.length>=4) break;
       const dat=new Date(dzis+"T12:00"); dat.setDate(dat.getDate()+dzien); const ds=isoD(dat);
       const i=h.time.indexOf(ds+"T"+String(g).padStart(2,"0")+":00"); if(i<0) continue; const kk=kod(h.weather_code[i],h.is_day?h.is_day[i]:1), p=h.precipitation_probability?.[i]||0;
-      ps.push(kafel(kk.c,(dzien?"Jutro ":"Dziś ")+n.toLowerCase(),st(h.temperature_2m[i]),ESC(kk.o)+(p>=30?`, deszcz ${p}%`:""),"","pora","g"+i,"").replace('<small class="et">',ik(kk.i,"ik poraIk")+'<small class="et">')); } }
+      ps.push(kafel(kk.c,(dzien?"Jutro ":"Dziś ")+n.toLowerCase(),st(h.temperature_2m[i]),ESC(kk.o)+(p>=30?(/deszcz|mżawk|opad|ulew|burza|śnieg/i.test(kk.o)?` (${p}%)`:`, deszcz ${p}%`):""),"","pora","g"+i,"").replace('<small class="et">',ik(kk.i,"ik poraIk")+'<small class="et">')); } }
   $("pory").innerHTML=ps.join("");
   let gs=""; const n=Math.min(h.time.length,od+24);
   for(let i=od;i<n;i++){ const t=h.time[i], kk=kod(h.weather_code[i],h.is_day?h.is_day[i]:1), p=h.precipitation_probability?.[i]??0, nd=t.slice(11,13)==="00"&&i>od;
@@ -325,7 +325,7 @@ function mapaStart(){ if(MAPA){ setTimeout(()=>MAPA.invalidateSize(),60); warstw
   if(navigator.onLine===false){ $("mapaInfo").textContent="Mapa potrzebuje internetu."; return; }
   const L=window.L; if(!L){ $("mapaInfo").textContent="Mapa niedostępna."; return; }
   $("mapaInfo").remove();
-  MAPA=L.map("mapa",{zoomControl:true,attributionControl:true,minZoom:4,maxZoom:11}).setView([C.wyb.lat,C.wyb.lon],7);
+  MAPA=L.map("mapa",{zoomControl:true,attributionControl:true,minZoom:4,maxZoom:11,keyboard:!document.documentElement.classList.contains("tv")}).setView([C.wyb.lat,C.wyb.lon],7);
   MAPA.attributionControl.setPrefix(false);
   MAPA.createPane("podklad"); MAPA.getPane("podklad").style.zIndex=150;
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{pane:"podklad",maxZoom:11,attribution:"© OpenStreetMap",className:"osm"}).addTo(MAPA);
@@ -416,6 +416,46 @@ function startKarta(){ const s=stanA(), el=$("start"); if(!el) return;
   const b=(id,f)=>{ const x=$(id); if(x) x.onclick=f; };
   b("sPow",()=>A.zgodaPowiadomien()); b("sIns",()=>A.zgodaInstalacji()); }
 window.poZgodzie=()=>{ startKarta(); stanTel(); };
+
+
+/* ================= TELEWIZOR (Google TV) – sterowanie pilotem ================= */
+const TV=(()=>{ try{ return !!(A&&A.tv&&A.tv()); }catch(e){ return false; } })()||/[?&]tv=1/.test(location.search);
+if(TV){
+  document.documentElement.classList.add("tv");
+  if(C.ekran==null){ C.ekran=true; zapisz(); }   // telewizor = ekran pogody, nie gaśnie
+  $("teraz").tabIndex=0;
+  const SEL='button:not([disabled]),a[href],input,select,[tabindex="0"]';
+  const widoczny=el=>{ if(el.closest("[hidden]")) return false; const r=el.getBoundingClientRect(); return r.width>0&&r.height>0; };
+  const warstwa=()=>{ const id=STOS[STOS.length-1]; return id?$(id):document.body; };
+  const kand=()=>[...warstwa().querySelectorAll(SEL)].filter(el=>widoczny(el)&&!(STOS.length===0&&el.closest(".okno")));
+  function ruch(kier){
+    const L=kand(); if(!L.length) return;
+    const ak=document.activeElement; if(!ak||ak===document.body||!L.includes(ak)){ L[0].focus(); L[0].scrollIntoView({block:"center",behavior:"smooth"}); return; }
+    const a=ak.getBoundingClientRect(), ax=a.left+a.width/2, ay=a.top+a.height/2; let best=null, bw=1e9;
+    for(const el of L){ if(el===ak) continue; const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, dx=x-ax, dy=y-ay;
+      let glowny, boczny;
+      if(kier==="ArrowDown"){ if(r.top<a.bottom-4&&dy<=4) continue; glowny=Math.max(0,r.top-a.bottom); boczny=Math.abs(dx); }
+      else if(kier==="ArrowUp"){ if(r.bottom>a.top+4&&dy>=-4) continue; glowny=Math.max(0,a.top-r.bottom); boczny=Math.abs(dx); }
+      else if(kier==="ArrowRight"){ if(r.left<a.right-4&&dx<=4) continue; glowny=Math.max(0,r.left-a.right); boczny=Math.abs(dy); }
+      else { if(r.right>a.left+4&&dx>=-4) continue; glowny=Math.max(0,a.left-r.right); boczny=Math.abs(dy); }
+      const w=glowny+boczny*2.5; if(w<bw){ bw=w; best=el; } }
+    if(best){ best.focus({preventScroll:true}); best.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+      const r=best.getBoundingClientRect(); if(r.top<90||r.bottom>innerHeight-20) best.scrollIntoView({block:"center",behavior:"smooth"}); }
+    else if(kier==="ArrowUp"&&STOS.length===0) scrollTo({top:0,behavior:"smooth"});
+  }
+  addEventListener("keydown",e=>{
+    const k=e.key;
+    if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(k)) return;
+    const ak=document.activeElement;
+    if(ak&&ak.tagName==="INPUT"&&(ak.type==="range"||ak.type==="search"||ak.type==="text")&&(k==="ArrowLeft"||k==="ArrowRight")) return;
+    e.preventDefault(); ruch(k); },true);
+  /* OK na pilocie na sekcji „teraz” */
+  $("teraz").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); rozwin($("teraz")); } });
+  /* po otwarciu okna (mapa, ustawienia, ostrzeżenie) pilot od razu w oknie */
+  new MutationObserver(()=>{ const w=warstwa(); if(w!==document.body){ const L=kand(); const ok=w.querySelector("#alarmOk")||L[0]; if(ok&&!w.contains(document.activeElement)) setTimeout(()=>ok.focus(),50); } })
+    .observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+  setTimeout(()=>{ if(document.activeElement===document.body) $("teraz").focus(); },600);
+}
 
 /* ================= START ================= */
 document.documentElement.dataset.r=C.r;
