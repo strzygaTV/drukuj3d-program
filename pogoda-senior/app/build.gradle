@@ -10,7 +10,7 @@ android {
         targetSdk 34
         // kod rośnie z każdą budową (200 + numer przebiegu), żeby samoaktualizacja zawsze widziała nowszą wersję
         versionCode(200 + (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInteger())
-        versionName "1.3"
+        versionName "1.3.1"
         // skąd apka pobiera aktualizacje (publiczny adres z plikami pogoda.json i Pogoda.apk)
         buildConfigField "String", "AKT_URL", "\"" + (System.getenv("POGODA_AKT_URL") ?: "https://github.com/strzygaTV/drukuj3d-program/releases/download/pogoda/") + "\""
     }

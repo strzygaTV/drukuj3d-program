@@ -403,9 +403,10 @@ function stanTel(){ const el=$("stanTel"), s=stanA(); if(!el) return;
    +(s.powiad?"":`<button type="button" class="duzy maly" id="tPow" style="--c1:#ff5a5a">Włącz powiadomienia</button>`)
    +`<p class="${s.instaluj?"ok":"nie"}">${s.instaluj?"✓ Aktualizacje instalują się same.":"Automatyczne aktualizacje czekają na zgodę."}</p>`
    +(s.instaluj?"":`<button type="button" class="duzy maly" id="tIns" style="--c1:#ffc04a">Pozwól na aktualizacje</button>`)
-   +`<p>Wersja ${ESC(s.wersja)}${s.info?" · "+ESC(s.info):""}</p><button type="button" class="duzy maly" id="tSpr" style="--c1:#7dffb0">Sprawdź aktualizację teraz</button>`;
+   +`<p>Wersja ${ESC(s.wersja)}${s.info?" · "+ESC(s.info):""}</p><button type="button" class="duzy maly" id="tSpr" style="--c1:#7dffb0">Sprawdź aktualizację teraz</button>`
+   +(A.recznie?`<button type="button" class="duzy maly" id="tRe" style="--c1:#9ab8ff">Pobierz najnowszą wersję ręcznie</button>`:"");
   const b=(id,f)=>{ const x=$(id); if(x) x.onclick=f; };
-  b("tPow",()=>A.zgodaPowiadomien()); b("tIns",()=>A.zgodaInstalacji()); b("tSpr",()=>{ A.sprawdzAktualizacje(); dymek("Sprawdzam aktualizację…"); setTimeout(stanTel,4000); });
+  b("tPow",()=>A.zgodaPowiadomien()); b("tIns",()=>A.zgodaInstalacji()); b("tSpr",()=>{ A.sprawdzAktualizacje(); dymek("Sprawdzam aktualizację…"); setTimeout(stanTel,4000); setTimeout(stanTel,20000); }); b("tRe",()=>A.recznie());
   startKarta(); }
 /* jednorazowe ustawienie – widoczne tylko, dopóki ktoś (np. osoba instalująca) nie da zgód */
 function startKarta(){ const s=stanA(), el=$("start"); if(!el) return;

@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
     private TextToSpeech tts;
     private boolean ttsGotowy = false;
     static volatile boolean widoczna = false;
+    static volatile MainActivity ja;   // apka na ekranie – z niej Android zawsze pozwala otworzyć okno „Zaktualizować?”
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -159,6 +160,12 @@ public class MainActivity extends Activity {
             new Thread(() -> { Aktualizacje.moze(MainActivity.this, true); odswiezStan(); }).start();
         }
         @JavascriptInterface
+        public void recznie() {
+            runOnUiThread(() -> {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.AKT_URL + "Pogoda.apk"))); } catch (Exception e) { }
+            });
+        }
+        @JavascriptInterface
         public void cisza() { if (tts != null) tts.stop(); }
         @JavascriptInterface
         public void ekran(boolean wlacz) {
@@ -174,7 +181,7 @@ public class MainActivity extends Activity {
         return getSystemService(android.app.NotificationManager.class).areNotificationsEnabled();
     }
 
-    private void odswiezStan() {
+    void odswiezStan() {
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.poZgodzie&&poZgodzie()", null); });
     }
 
@@ -182,7 +189,7 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int kod, String[] p, int[] w) { odswiezStan(); }
 
     @Override
-    protected void onResume() { super.onResume(); widoczna = true; odswiezStan(); }
+    protected void onResume() { super.onResume(); widoczna = true; ja = this; odswiezStan(); Aktualizacje.potwierdz(this); }
 
     @Override
     public void onBackPressed() {
@@ -196,7 +203,7 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
 
     @Override
-    protected void onPause() { super.onPause(); widoczna = false; if (tts != null) tts.stop(); koniec(); }
+    protected void onPause() { super.onPause(); widoczna = false; ja = null; if (tts != null) tts.stop(); koniec(); }
 
     @Override
     protected void onDestroy() {

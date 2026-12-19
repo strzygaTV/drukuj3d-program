@@ -38,6 +38,7 @@ public class Aktualizacje {
             JSONObject o = new JSONObject(Straznik.pobierz(BuildConfig.AKT_URL + "pogoda.json?t=" + teraz / 60000));
             int kod = o.getInt("kod");
             if (kod <= BuildConfig.VERSION_CODE) { info = "masz najnowszą"; return; }
+            if (czeka != null) { info = "potwierdź aktualizację"; if (c instanceof MainActivity) potwierdz((MainActivity) c); return; }
             if (!c.getPackageManager().canRequestPackageInstalls()) { info = "nowa wersja czeka na zgodę"; return; }
             String apk = o.getString("apk");
             if (!apk.startsWith("https://")) apk = BuildConfig.AKT_URL + apk;
@@ -45,9 +46,9 @@ public class Aktualizacje {
             pobierzPlik(apk, f);
             String sha = o.optString("sha", "");
             if (sha.length() != 64 || !sha.equalsIgnoreCase(sha(f))) { info = "zła suma kontrolna"; f.delete(); return; }
-            instaluj(c, f);
             info = "instaluję wersję " + o.optString("wersja", "" + kod);
-        } catch (Exception e) { info = "brak połączenia z serwerem aktualizacji"; }
+            instaluj(c, f);
+        } catch (Exception e) { info = "błąd aktualizacji: " + e.getMessage(); }
     }
 
     static void pobierzPlik(String url, File cel) throws Exception {
@@ -90,20 +91,47 @@ public class Aktualizacje {
         }
     }
 
-    /** Gdy Android chce potwierdzenia (starszy telefon albo pierwszy raz) – powiadomienie, które otwiera okno „Zaktualizować?”. */
+    /** okno „Zaktualizować?” od Androida, które jeszcze czeka na stuknięcie */
+    static volatile Intent czeka;
+
+    /** otwiera czekające okno potwierdzenia z apki na ekranie (zawsze dozwolone, także na HyperOS) */
+    static void potwierdz(MainActivity a) {
+        Intent pot = czeka;
+        if (a == null || pot == null) return;
+        czeka = null;
+        a.runOnUiThread(() -> { try { a.startActivity(pot); } catch (Exception e) { info = "nie udało się otworzyć instalatora"; } });
+    }
+
+    static void powiadom(Context ctx, String tytul, String tekst, PendingIntent p) {
+        Straznik.kanaly(ctx);
+        Notification n = new Notification.Builder(ctx, Straznik.KANAL_AKT).setSmallIcon(R.drawable.ic_powiad)
+                .setContentTitle(tytul).setContentText(tekst).setContentIntent(p).setAutoCancel(true).build();
+        try { ctx.getSystemService(NotificationManager.class).notify(9, n); } catch (Exception e) { }
+    }
+
+    /** Wynik instalacji od Androida: potwierdzenie (telefon chce stuknięcia), sukces albo błąd. */
     public static class Odbiornik extends BroadcastReceiver {
         @Override public void onReceive(Context ctx, Intent i) {
             int st = i.getIntExtra(PackageInstaller.EXTRA_STATUS, -999);
-            if (st != PackageInstaller.STATUS_PENDING_USER_ACTION) return;
-            Intent pot = i.getParcelableExtra(Intent.EXTRA_INTENT);
-            if (pot == null) return;
-            pot.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            if (MainActivity.widoczna) { try { ctx.startActivity(pot); return; } catch (Exception e) { } }
-            Straznik.kanaly(ctx);
-            PendingIntent p = PendingIntent.getActivity(ctx, 9, pot, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-            Notification n = new Notification.Builder(ctx, Straznik.KANAL_AKT).setSmallIcon(R.drawable.ic_powiad)
-                    .setContentTitle("Nowa wersja Pogody").setContentText("Dotknij, aby zaktualizować").setContentIntent(p).setAutoCancel(true).build();
-            try { ctx.getSystemService(NotificationManager.class).notify(9, n); } catch (SecurityException e) { }
+            String msg = i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+            if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                Intent pot = i.getParcelableExtra(Intent.EXTRA_INTENT);
+                if (pot == null) return;
+                pot.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                czeka = pot;
+                info = "potwierdź aktualizację";
+                PendingIntent p = PendingIntent.getActivity(ctx, 9, pot, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+                powiadom(ctx, "Nowa wersja Pogody", "Dotknij, aby zaktualizować", p);
+                potwierdz(MainActivity.ja);
+            } else if (st == PackageInstaller.STATUS_SUCCESS) {
+                info = "zaktualizowano";
+            } else {
+                info = "aktualizacja nieudana" + (msg == null ? "" : " (" + msg + ")") + " – pobierz ręcznie";
+                Intent www = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(BuildConfig.AKT_URL + "Pogoda.apk")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                powiadom(ctx, "Aktualizacja Pogody się nie udała", "Dotknij, aby pobrać nową wersję", PendingIntent.getActivity(ctx, 10, www, PendingIntent.FLAG_IMMUTABLE));
+            }
+            MainActivity a = MainActivity.ja;
+            if (a != null) a.odswiezStan();
         }
     }
 }
