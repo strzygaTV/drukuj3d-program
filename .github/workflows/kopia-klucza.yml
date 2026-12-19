@@ -1,0 +1,43 @@
+name: Kopia klucza podpisu (jednorazowo, zaszyfrowana)
+# Audyt de3de.pl 1.0: klucz apki klienta i Pogody istnieje TYLKO w pamięci podręcznej Actions.
+# Ten przebieg szyfruje go kluczem publicznym (RSA-4096 + AES-256) do paczki bezpieczeństwa. Bez klucza prywatnego plik jest bezużyteczny.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  kopia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with: { path: ~/d3klucz, key: drukuj3d-klient-klucz-v3 }
+      - name: Szyfrowanie
+        run: |
+          test -f ~/d3klucz/k.jks || { echo "::error::brak klucza"; exit 1; }
+          cat > pub.pem <<'K'
+          -----BEGIN PUBLIC KEY-----
+          MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAlpdo1iG9587T6lRenD9m
+          2QQf4CD/AqHf1i+z3uZnSrfQ64WTcITUeeiXeltz/qPGH+W/CiZp28fHV8OhO3At
+          sAnOZH0ASyQANWpe4dG1NBtyJXesTcZU1wUUECHoA4fDeP5xxBviifCPeYITAIPv
+          DPJnKigTjfOQFODbiTzycd7SrchPHBx2NK9lGfF4mUNUSiYnfQ54bja0go9P0LLc
+          mMdOuo4SxU3CocchinwfRDYdVkyWfNTguGx9MIKhtu78DMa3aiEnCQS+DjTMtejH
+          hXrkROF6MWg5WzHG+7NOWGj01SSH987baC39mTyFK39a/aMVErAK/GZjkBrP4rqs
+          0oFOHKwtC4kDXNa+vqtHD/NuAaMXF/Mk5zUgxz7AZ28hSSIHyE0iUihO6Woh7/dT
+          k++zByxw1J2/ZO/Se6ajy54vWUXq5w1U2rKFbI3b4pGR/5k/2MKfo/ddu0daoMEW
+          aAv2os4wkqDQQJWXi5KzSho8DJdAjUCorCZzEaTuVBxJ9uh9u3dgGNLf7EAEl+QB
+          iY0MDsEscUx+LhgLH6tQ1UOukfFdKqnXIHHI2HQRAE6nIcPOLba+yORd2Pekf5Ff
+          svzCL0mWhsOja9pI2RBFLAnWdjbl+9Jx3bRgFochRxjU9SmJe8YLBREMwOySPezn
+          gPTb8Bg10VQUSXYADu9UXvUCAwEAAQ==
+          -----END PUBLIC KEY-----
+          K
+          mkdir w && tar -C ~/d3klucz -cf w/k.tar k.jks h
+          openssl rand -out w/s.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in w/k.tar -out klucz.enc -pass file:w/s.bin
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in w/s.bin -out klucz.key
+          shred -u w/k.tar w/s.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klucz-zaszyfrowany
+          retention-days: 1
+          path: |
+            klucz.enc
+            klucz.key
