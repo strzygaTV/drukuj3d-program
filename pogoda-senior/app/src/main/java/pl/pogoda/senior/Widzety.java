@@ -35,7 +35,7 @@ public class Widzety {
         abstract int uklad();
         @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
             for (int id : ids) rysuj(c, m, id, uklad());
-            pobierzWTle(c);
+            if (stare(c)) pobierzWTle(c);   // świeże dane najwyżej co 15 min, nawet gdy coś często woła odświeżenie
         }
         @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { rysuj(c, m, id, uklad()); }
     }

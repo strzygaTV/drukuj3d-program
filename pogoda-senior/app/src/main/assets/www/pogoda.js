@@ -13,7 +13,7 @@ if(!C.warstwa) C.warstwa="radar";
 if(!C.r) C.r=1;
 const zapisz=()=>{ try{ localStorage.setItem(KLUCZ,JSON.stringify(C)); }catch(e){} };
 const r4=x=>Math.round(x*1e4)/1e4;
-const ESC=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ESC=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const A=window.Android||null;   // most do telefonu (mowa, ekran) – w przeglądarce brak
 let dymT=0; function dymek(t){ const d=$("dymek"); d.textContent=t; d.hidden=false; clearTimeout(dymT); dymT=setTimeout(()=>d.hidden=true,3500); }
 

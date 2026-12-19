@@ -46,6 +46,8 @@ public class Aktualizacje {
             pobierzPlik(apk, f);
             String sha = o.optString("sha", "");
             if (sha.length() != 64 || !sha.equalsIgnoreCase(sha(f))) { info = "zła suma kontrolna"; f.delete(); return; }
+            String podpis = sprawdzPlik(c, f);
+            if (podpis != null) { info = podpis; f.delete(); return; }
             info = "instaluję wersję " + o.optString("wersja", "" + kod);
             instaluj(c, f);
         } catch (Exception e) { info = "błąd aktualizacji: " + e.getMessage(); }
@@ -67,6 +69,29 @@ public class Aktualizacje {
             return;
         }
         throw new Exception("za dużo przekierowań");
+    }
+
+    /** Zanim Android dostanie plik: ta sama apka, nowsza wersja i ten sam klucz podpisu. Zwraca opis błędu albo null.
+     *  (Android i tak odrzuci obcy podpis – tu tylko nie zaczynamy instalacji, która musi się nie udać.) */
+    static String sprawdzPlik(Context c, File f) {
+        try {
+            android.content.pm.PackageManager pm = c.getPackageManager();
+            int fl = Build.VERSION.SDK_INT >= 28 ? android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES : android.content.pm.PackageManager.GET_SIGNATURES;
+            android.content.pm.PackageInfo a = pm.getPackageArchiveInfo(f.getPath(), fl);
+            if (a == null) return "plik aktualizacji jest uszkodzony";
+            if (!c.getPackageName().equals(a.packageName)) return "plik aktualizacji to inna apka";
+            long nowa = Build.VERSION.SDK_INT >= 28 ? a.getLongVersionCode() : a.versionCode;
+            if (nowa <= BuildConfig.VERSION_CODE) return "masz najnowszą";
+            android.content.pm.Signature[] x = podpisy(a), y = podpisy(pm.getPackageInfo(c.getPackageName(), fl));
+            if (x == null || x.length == 0 || y == null) return null;   // telefon nie podał podpisu pliku – sprawdzi go sam Android
+            java.util.Set<android.content.pm.Signature> sx = new java.util.HashSet<>(java.util.Arrays.asList(x)), sy = new java.util.HashSet<>(java.util.Arrays.asList(y));
+            return sx.equals(sy) ? null : "plik aktualizacji ma obcy podpis – odrzucony";
+        } catch (Exception e) { return null; }
+    }
+
+    static android.content.pm.Signature[] podpisy(android.content.pm.PackageInfo p) {
+        if (Build.VERSION.SDK_INT >= 28) return p.signingInfo == null ? null : p.signingInfo.getApkContentsSigners();
+        return p.signatures;
     }
 
     static String sha(File f) throws Exception {
@@ -125,6 +150,7 @@ public class Aktualizacje {
                 potwierdz(MainActivity.ja);
             } else if (st == PackageInstaller.STATUS_SUCCESS) {
                 info = "zaktualizowano";
+                new File(ctx.getCacheDir(), "nowa.apk").delete();
             } else {
                 info = "aktualizacja nieudana" + (msg == null ? "" : " (" + msg + ")") + " – pobierz ręcznie";
                 Intent www = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(BuildConfig.AKT_URL + "Pogoda.apk")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

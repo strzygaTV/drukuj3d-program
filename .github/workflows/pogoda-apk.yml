@@ -10,6 +10,7 @@ on:
     - cron: '17 4 * * 1'   # raz w tygodniu: odświeża klucz w pamięci podręcznej, żeby GitHub go nie usunął
 permissions:
   contents: write
+concurrency: { group: pogoda-apk, cancel-in-progress: false }   # dwa wydania naraz mogłyby pomieszać APK i pogoda.json
 jobs:
   klucz-zywy:
     if: github.event_name == 'schedule'
@@ -61,4 +62,5 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release view pogoda >/dev/null 2>&1 || gh release create pogoda --title "Pogoda – apka dla seniora" --notes "Prosta apka pogodowa. Pobierz Pogoda.apk i zainstaluj; potem aktualizuje się sama." --latest=false
-          gh release upload pogoda Pogoda.apk pogoda.json --clobber
+          gh release upload pogoda Pogoda.apk --clobber
+          gh release upload pogoda pogoda.json --clobber   # opis dopiero po pliku – telefon nie zobaczy nowej wersji bez nowego APK
