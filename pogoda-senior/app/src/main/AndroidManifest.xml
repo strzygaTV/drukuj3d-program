@@ -36,5 +36,17 @@
         </activity>
         <service android:name=".Straznik" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <receiver android:name=".Aktualizacje$Odbiornik" android:exported="false" />
+        <receiver android:name=".Widzety$Duzy" android:exported="true" android:label="@string/wid_duzy">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wid_duzy_info" />
+        </receiver>
+        <receiver android:name=".Widzety$Zegar" android:exported="true" android:label="@string/wid_zegar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wid_zegar_info" />
+        </receiver>
+        <receiver android:name=".Widzety$Pasek" android:exported="true" android:label="@string/wid_pasek">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wid_pasek_info" />
+        </receiver>
     </application>
 </manifest>

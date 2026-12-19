@@ -120,19 +120,57 @@ public class Straznik extends JobService {
 
     static void sprawdzPogode(Context c) throws Exception {
         SharedPreferences sp = c.getSharedPreferences("pogoda", MODE_PRIVATE);
-        if (!sp.contains("lat")) return;
-        String u = "https://api.open-meteo.com/v1/forecast?latitude=" + sp.getFloat("lat", 0) + "&longitude=" + sp.getFloat("lon", 0)
-                + "&hourly=temperature_2m,apparent_temperature,precipitation,weather_code,wind_gusts_10m,dew_point_2m,snowfall"
-                + "&daily=uv_index_max&timezone=Europe%2FWarsaw&forecast_days=2&wind_speed_unit=kmh";
-        List<String[]> w = ostrzezenia(new JSONObject(pobierz(u)));
+        float lat = sp.getFloat("lat", 53.1235f), lon = sp.getFloat("lon", 18.0084f);   // przed pierwszym otwarciem apki: Bydgoszcz
+        String miejsce = sp.getString("n", "Bydgoszcz");
+        String u = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon
+                + "&current=temperature_2m,apparent_temperature,weather_code,is_day"
+                + "&hourly=temperature_2m,apparent_temperature,precipitation,weather_code,wind_gusts_10m,dew_point_2m,snowfall,is_day"
+                + "&daily=uv_index_max,temperature_2m_max,temperature_2m_min&timezone=Europe%2FWarsaw&forecast_days=2&wind_speed_unit=kmh";
+        JSONObject d = new JSONObject(pobierz(u));
+        List<String[]> w = ostrzezenia(d);
+        try { zapiszWidget(sp, d, w, miejsce); } catch (Exception e) { }
+        Widzety.odswiezWszystkie(c);
+        if (!sp.contains("lat")) return;   // ostrzeżenia na telefonie dopiero po wybraniu miejscowości w apce
         String dzis = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-        String miejsce = sp.getString("n", "");
         for (String[] x : w) {
             String klucz = "pokazane_" + x[0];
             if (dzis.equals(sp.getString(klucz, ""))) continue;   // to samo ostrzeżenie najwyżej raz dziennie
             pokaz(c, x[0].hashCode(), x[1] + (miejsce.isEmpty() ? "" : " – " + miejsce), x[2]);
             sp.edit().putString(klucz, dzis).apply();
         }
+    }
+
+    /** dane dla widgetów: teraz, dziś min/max, ostrzeżenie i trzy najbliższe pory dnia */
+    static void zapiszWidget(SharedPreferences sp, JSONObject d, List<String[]> w, String miejsce) throws Exception {
+        JSONObject c = d.getJSONObject("current"), h = d.getJSONObject("hourly"), dl = d.getJSONObject("daily");
+        JSONObject o = new JSONObject();
+        o.put("n", miejsce);
+        o.put("t", Math.round(c.getDouble("temperature_2m")));
+        o.put("o", Math.round(c.getDouble("apparent_temperature")));
+        o.put("k", c.getInt("weather_code")); o.put("dz", c.optInt("is_day", 1));
+        o.put("min", Math.round(dl.getJSONArray("temperature_2m_min").getDouble(0)));
+        o.put("max", Math.round(dl.getJSONArray("temperature_2m_max").getDouble(0)));
+        if (!w.isEmpty()) { String[] x = w.get(0); o.put("uw", x[1] + " – " + x[2].replaceAll("^.*Od ", "od ")); o.put("alarm", true); }
+        JSONArray tm = h.getJSONArray("time");
+        String teraz = new SimpleDateFormat("yyyy-MM-dd'T'HH", Locale.US).format(new Date());
+        int g = Integer.parseInt(teraz.substring(11, 13));
+        String[][] PORY = {{"Rano", "08"}, {"W dzień", "13"}, {"Wieczorem", "19"}, {"W nocy", "23"}};
+        JSONArray pory = new JSONArray();
+        for (int dz = 0; dz < 2 && pory.length() < 3; dz++)
+            for (String[] p : PORY) {
+                if (pory.length() >= 3) break;
+                if (dz == 0 && Integer.parseInt(p[1]) <= g) continue;
+                String szukaj = (dz == 0 ? teraz.substring(0, 10) : tm.getString(24).substring(0, 10)) + "T" + p[1] + ":00";
+                for (int i = 0; i < tm.length(); i++) if (tm.getString(i).equals(szukaj)) {
+                    JSONObject x = new JSONObject();
+                    x.put("n", (dz == 1 ? "Jutro " + p[0].toLowerCase(Locale.ROOT) : p[0]));
+                    x.put("t", Math.round(h.getJSONArray("temperature_2m").getDouble(i)));
+                    x.put("k", h.getJSONArray("weather_code").getInt(i)); x.put("dz", h.getJSONArray("is_day").optInt(i, 1));
+                    pory.put(x); break;
+                }
+            }
+        o.put("pory", pory); o.put("czas", System.currentTimeMillis());
+        sp.edit().putString("widget", o.toString()).apply();
     }
 
     static void pokaz(Context c, int id, String tytul, String tekst) {

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/korzen"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal"
+    android:background="@drawable/wid_tlo" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.3" android:orientation="vertical" android:gravity="center_vertical">
+        <TextClock android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:format12Hour="HH:mm" android:format24Hour="HH:mm"
+            android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="start|center_vertical" android:maxLines="1"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="20sp" android:autoSizeMaxTextSize="50sp" />
+        <TextClock android:layout_width="match_parent" android:layout_height="wrap_content" android:format12Hour="EEE, d MMM" android:format24Hour="EEE, d MMM"
+            android:textColor="#FFC04A" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" />
+    </LinearLayout>
+    <ImageView android:id="@+id/ik" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.8" android:scaleType="fitCenter" android:src="@drawable/w_malo" />
+    <TextView android:id="@+id/temp" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="2°"
+        android:textColor="#FFFFFF" android:textStyle="bold" android:maxLines="1"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="20sp" android:autoSizeMaxTextSize="54sp" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.3" android:orientation="vertical">
+        <TextView android:id="@+id/opis" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pochmurno" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="2" />
+        <TextView android:id="@+id/miasto" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bydgoszcz" android:textColor="#B9C2D6" android:textSize="13sp" android:maxLines="1" />
+        <TextView android:id="@+id/uwaga" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="#FF6B6B" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

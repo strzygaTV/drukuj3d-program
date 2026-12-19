@@ -120,7 +120,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void miejsce(String n, double lat, double lon) {
             SharedPreferences sp = getSharedPreferences("pogoda", MODE_PRIVATE);
+            boolean nowe = !n.equals(sp.getString("n", "")) || !sp.contains("lat");
             sp.edit().putString("n", n).putFloat("lat", (float) lat).putFloat("lon", (float) lon).apply();
+            if (nowe || Widzety.stare(MainActivity.this)) Widzety.pobierzWTle(getApplicationContext());
         }
         @JavascriptInterface
         public String stan() {

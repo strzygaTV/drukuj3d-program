@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/korzen"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/wid_tlo" android:padding="14dp" android:gravity="center_horizontal">
+    <TextClock android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3" android:format12Hour="HH:mm" android:format24Hour="HH:mm"
+        android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="center" android:maxLines="1"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="36sp" android:autoSizeMaxTextSize="120sp" />
+    <TextClock android:layout_width="match_parent" android:layout_height="wrap_content" android:format12Hour="EEEE, d MMMM" android:format24Hour="EEEE, d MMMM"
+        android:textColor="#FFC04A" android:textSize="22sp" android:textStyle="bold" android:gravity="center" android:maxLines="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2" android:orientation="horizontal" android:gravity="center" android:layout_marginTop="4dp">
+        <ImageView android:id="@+id/ik" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.8" android:scaleType="fitCenter" android:src="@drawable/w_malo" />
+        <TextView android:id="@+id/temp" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="2°"
+            android:textColor="#FFFFFF" android:textStyle="bold" android:maxLines="1"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="24sp" android:autoSizeMaxTextSize="70sp" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.4" android:orientation="vertical">
+            <TextView android:id="@+id/opis" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Częściowo pochmurno" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" android:maxLines="2" />
+            <TextView android:id="@+id/miasto" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bydgoszcz" android:textColor="#B9C2D6" android:textSize="15sp" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/uwaga" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/wid_spokoj" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:text="✓ Spokojna pogoda" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" />
+</LinearLayout>

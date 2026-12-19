@@ -1,1 +1,9 @@
-<resources><string name="app_name">Pogoda</string></resources>
+<resources>
+    <string name="app_name">Pogoda</string>
+    <string name="opis_duzy">Duża: godzina, data, pogoda teraz, ostrzeżenia i trzy pory dnia</string>
+    <string name="opis_zegar">Zegar: bardzo duża godzina i data, pod spodem pogoda</string>
+    <string name="opis_pasek">Pasek: godzina, data i pogoda w jednym rzędzie</string>
+    <string name="wid_duzy">Pogoda – duża</string>
+    <string name="wid_zegar">Pogoda – zegar</string>
+    <string name="wid_pasek">Pogoda – pasek</string>
+</resources>
