@@ -1,5 +1,5 @@
 {
- "aktualizacja": "2026-12-19T15:53:42.216Z",
+ "aktualizacja": "2026-12-19T17:20:31.032Z",
  "filamenty": [
   {
    "id": "mw3bjo8wjq0re",
@@ -182,13 +182,6 @@
    "typ": "PLA",
    "kolor": "#ffffff",
    "wyk": "silk"
-  },
-  {
-   "id": "mx09oii6ymv1k",
-   "nazwa": "Petg White Matte",
-   "typ": "PETG",
-   "kolor": "#ffffff",
-   "wyk": "mat"
   },
   {
    "id": "mx09rxbkjwlse",
