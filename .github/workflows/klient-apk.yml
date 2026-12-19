@@ -28,11 +28,8 @@ jobs:
             echo "$KS_B64" | base64 -d > $RUNNER_TEMP/release.jks
             echo "KS_PATH=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV; echo "KS_PASS=$KS_SEC" >> $GITHUB_ENV
           else
-            mkdir -p ~/d3klucz
-            if [ ! -f ~/d3klucz/k.jks ]; then
-              H=$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9'); echo "$H" > ~/d3klucz/h
-              keytool -genkeypair -keystore ~/d3klucz/k.jks -storetype PKCS12 -alias drukuj3d -keyalg RSA -keysize 2048 -validity 36500 -storepass "$H" -keypass "$H" -dname "CN=DRUKUJ 3D klient (beta), C=PL" > /dev/null 2>&1
-            fi
+            # audyt de3de.pl 1.0: NIGDY nie tworzymy po cichu nowego klucza – inny klucz = koniec aktualizacji apki u klientów
+            if [ ! -f ~/d3klucz/k.jks ]; then echo "::error::Brak klucza podpisu w pamięci podręcznej – nie buduję."; exit 1; fi
             echo "::add-mask::$(cat ~/d3klucz/h)"
             echo "KS_PATH=$HOME/d3klucz/k.jks" >> $GITHUB_ENV; echo "KS_PASS=$(cat ~/d3klucz/h)" >> $GITHUB_ENV
           fi
@@ -45,6 +42,8 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
           cp app/build/outputs/apk/release/app-release*.apk ../DRUKUJ3D-klient-beta.apk
+          # audyt de3de.pl 1.0: APK musi być podpisany kluczem wydań (9b855347…), inaczej nie publikujemy
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner verify --print-certs ../DRUKUJ3D-klient-beta.apk | grep -qi "SHA-256 digest: 9b855347fb64f0c31f538c3df455b767156b91886c6dd7f6fdabb3939417cfe5" || { echo "::error::Inny klucz podpisu niż wydania – nie publikuję."; exit 1; }
       - name: Wydania – APK do pobrania i licznik wejść
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
