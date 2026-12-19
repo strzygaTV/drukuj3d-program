@@ -2303,7 +2303,7 @@ function modelKolory(T,M){ const n=T.length/9, g=new Uint8Array(n); let zr="", h
   if(!zr&&M&&M.cz&&M.cz.length>1){ const cz=M.cz, xy=c=>(c.mx[0]-c.mn[0])*(c.mx[1]-c.mn[1]);
     const base=cz.filter(c=>c.typ!=="w"&&c.typ!=="o").sort((a,b)=>(xy(b)-xy(a))||(b.V-a.V))[0];
     if(base){ const d=[]; for(const c of cz){ if(c===base) continue; const sx=(c.mn[0]+c.mx[0])/2, sy=(c.mn[1]+c.mx[1])/2, wbb=sx>=base.mn[0]-1&&sx<=base.mx[0]+1&&sy>=base.mn[1]-1&&sy<=base.mx[1]+1;
-        if(!wbb) continue; if(c.typ==="o") d.push(c); else if(c.typ==="w"){ if(Math.abs(c.mx[2]-base.mx[2])<0.05||Math.abs(c.mn[2]-base.mn[2])<0.05) d.push(c); } else if(c.mn[2]>=base.mn[2]-0.05&&xy(c)<xy(base)*0.95) d.push(c); }
+        if(!wbb) continue; if((c.typ==="o"||c.typ==="w")&&xy(c)>=xy(base)*0.8) continue; /*AUD1219*/ if(c.typ==="o") d.push(c); else if(c.typ==="w"){ if(Math.abs(c.mx[2]-base.mx[2])<0.05||Math.abs(c.mn[2]-base.mn[2])<0.05) d.push(c); } else if(c.mn[2]>=base.mn[2]-0.05&&xy(c)<xy(base)*0.95) d.push(c); }
       const Vd=d.reduce((s,c)=>s+c.V,0);
       if(d.length&&Vd<base.V*1.5){ for(const c of d) for(const t of c.tri) g[c.t0+t]=1; zr="czesci"; pewny=d.length>1||d.some(c=>c.typ!=="b"); opis=d.length>1?`napis / detale – ${d.length} osobnych części`:"osobna część na podstawie"; } } }
   if(!zr&&n>=12){ let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9]; for(let i=0;i<T.length;i+=3) for(let q=0;q<3;q++){ const v=T[i+q]; if(v<mn[q]) mn[q]=v; if(v>mx[q]) mx[q]=v; }
@@ -2877,7 +2877,7 @@ function pokaz3d(el,T,nazwa){ if(!el) return; el.innerHTML=""; if(!T||T.length<9
 async function pokaz3dPlik(el,file){ try{ pokaz3d(el,await modelTris(file),file.name); }catch(e){ if(el) el.innerHTML=`<p class="note">Podgląd 3D: ${esc(e.message||String(e))}</p>`; } }
 $("#cPlik").onchange=async e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return; CPLIK=f; $("#cPlikMsg").textContent="czytam model…";
   try{ const T=await modelTris(f); if(T.length<9) throw new Error("brak trójkątów"); CMOD={...trisVolArea(T),nazwa:f.name.replace(/\.(stl|obj|3mf)$/i,"")}; CKOL=modelKolory(T,CMOD); CMOD.kol=CKOL; T.grupa=CKOL.grupa;   // 1.5.37
-    if(CKOL.n>1&&CKOL.pewny&&$("#cKol").value==="1") $("#cKol").value="2"; if(CKOL.n>1&&$("#cKol").value!=="1") cKolAuto(CKOL); cModel();
+    if(CKOL.n>1&&CKOL.pewny&&$("#cKol").value==="1"){ $("#cKol").value="2"; window.__cKolAuto=1; } else if(CKOL.n<2&&window.__cKolAuto&&$("#cKol").value==="2"){ $("#cKol").value="1"; window.__cKolAuto=0; }   /*AUD1219*/ if(CKOL.n>1&&$("#cKol").value!=="1") cKolAuto(CKOL); cModel();
     let pv=$id("cPodglad"); if(!pv){ pv=document.createElement("div"); pv.id="cPodglad"; $("#cPlik").closest(".row").after(pv); } pokaz3d(pv,T,f.name); p3dKolory(); }
   catch(err){ $("#cPlikMsg").textContent="Nie udało się wczytać: "+(err.message||err); } };
 /* ===== 1.5.37: kolory z pliku w wycenie – napis/detale w 2. kolorze (podgląd w kolorach filamentów, dobór filamentów, zmiany koloru w cenie, opis w zamówieniu) ===== */
@@ -2901,7 +2901,7 @@ function cKolTekst(w){ const K=CMOD&&CMOD.kol; if(!K||K.n<2||!w||w.kTryb==="1") 
   const nz=i=>K.zr==="plik"?`kolor ${i+1} z pliku`:i?"napis / detale":"podstawa / lico", f=i=>{ const x=cSlotFil(i); return x?x.nazwa:"do ustalenia"; };
   return [`• kolory z pliku: ${[...Array(Math.min(4,K.n)).keys()].map(i=>`${nz(i)} – ${f(i)}`).join(", ")}`]; }
 document.addEventListener("click",e=>{ if(e.target&&e.target.id==="cKolNapis"&&CMOD){ $("#cKol").value="2"; cKolAuto(CMOD.kol); cModel(); } });
-$("#cKol").addEventListener("change",()=>{ if(!CMOD) return; if($("#cKol").value!=="1") cKolAuto(CMOD.kol); cModel(); });
+$("#cKol").addEventListener("change",()=>{ window.__cKolAuto=0; if(!CMOD) return; if($("#cKol").value!=="1") cKolAuto(CMOD.kol); cModel(); });
 $("#cKolDod").addEventListener("change",()=>{ if(CMOD) cModel(); });
 ["#cG","#cH","#cIl","#cKol","#cEks","#cSkan","#cObr","#cMod"].forEach(id=>{ $(id).addEventListener("input",cLicz); $(id).addEventListener("change",cLicz); });
 ["#cSk","#cInf"].forEach(id=>$(id).addEventListener("change",()=>CMOD?cModel():cLicz()));
