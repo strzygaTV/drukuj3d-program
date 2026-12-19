@@ -1,12 +1,12 @@
 {
- "wersja": "2026-12-19a",
+ "wersja": "2026-12-19b",
  "pakiety": [
   {
    "pkg": "pl.de3de.tapety",
    "nazwa": "DRUKUJ 3D Tapety (z aktualizacjami)",
-   "kod": 6,
+   "kod": 7,
    "plik": "DRUKUJ3D-tapety.apk",
-   "sha256": "f4bc266fff16e114bfa102ad4b950d85c8d0651a43283fe313bca70cbb5ef61c",
+   "sha256": "5b26db1ac691b125c4ce68292d011333183fe22a0281184f91260420b7203eaf",
    "rozmiar": 7452986
   },
   {
