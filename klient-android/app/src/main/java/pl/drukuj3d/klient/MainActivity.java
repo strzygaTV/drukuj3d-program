@@ -29,7 +29,9 @@ public class MainActivity extends Activity {
     private boolean offline = false;
 
     public class Most {
-        @JavascriptInterface public String wersja() { return "1.5.10"; }
+        @JavascriptInterface public String wersja() {   // audyt 19.12: prawdziwa wersja apki (było na sztywno „1.5.10”)
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "?"; }
+        }
         /** Znacznik apek zbudowanych od startu serwisu (2026112134). */
         @JavascriptInterface public String kanal() { return "2026112134"; }
         /** Numer wersji aplikacji – strona porównuje go z najnowszym wydaniem i proponuje aktualizację. */
