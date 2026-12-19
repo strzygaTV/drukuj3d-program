@@ -1,29 +1,29 @@
 {
- "wersja": "2026-12-12e",
+ "wersja": "2026-12-19a",
  "pakiety": [
   {
    "pkg": "pl.de3de.tapety",
    "nazwa": "DRUKUJ 3D Tapety (z aktualizacjami)",
-   "kod": 5,
+   "kod": 6,
    "plik": "DRUKUJ3D-tapety.apk",
-   "sha256": "490990b634a7176d9fe07d07b867c5a3d6c70cb77949fb3e130be3d07e0b0361",
+   "sha256": "f4bc266fff16e114bfa102ad4b950d85c8d0651a43283fe313bca70cbb5ef61c",
    "rozmiar": 7452986
   },
   {
    "pkg": "pl.de3de.ikony.lcdekran",
    "nazwa": "Ikony LCD Ekran",
-   "kod": 2,
+   "kod": 3,
    "plik": "DRUKUJ3D-ikony-lcd-ekran.apk",
-   "sha256": "43c09121c6ed5bf44a4ac339eb60160f6ef755d837922155531a16150235a240",
-   "rozmiar": 75651903
+   "sha256": "0bafec92f4fc1ba8da9476a6741bee2a708a2338cece67d755d210307eb87947",
+   "rozmiar": 62995263
   },
   {
    "pkg": "pl.de3de.ikony.lcdklawisz",
    "nazwa": "Ikony LCD Klawisz",
-   "kod": 2,
+   "kod": 3,
    "plik": "DRUKUJ3D-ikony-lcd-klawisz.apk",
-   "sha256": "4895682ee0865cc2f6744aa10382b35241bcee9e01f4fc6ef7dc5cd0617f16bd",
-   "rozmiar": 55700287
+   "sha256": "15e6e0e5d320f8c9cbb1ffc3e643e2bf686c3cefb688b5b42df389c7ed08bab3",
+   "rozmiar": 47921983
   },
   {
    "pkg": "pl.de3de.ikony.granat",
