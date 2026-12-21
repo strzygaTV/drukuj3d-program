@@ -31,5 +31,20 @@
    "druk": "2026-12-15"
   }
  },
- "aktualizacja": "2026-12-03T18:10:13.752Z"
+ "aktualizacja": "2026-12-03T18:10:13.752Z",
+ "start2027": {
+  "wl": true,
+  "kod": "START2027",
+  "proc": 5,
+  "limit": 50,
+  "n": 10,
+  "zajete": 0,
+  "banerOd": "2027-01-01",
+  "od": "2027-01-02",
+  "do": "2027-01-31",
+  "kat": [
+   "litery",
+   "kaseton"
+  ]
+ }
 }
