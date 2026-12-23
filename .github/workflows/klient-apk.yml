@@ -14,26 +14,14 @@ jobs:
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3   # v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a   # v4
-      - name: Klucz podpisu trzymany w pamięci podręcznej GitHub Actions (nie w kodzie)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
-        with:
-          path: ~/d3klucz
-          key: drukuj3d-klient-klucz-v3
-      - name: Klucz podpisu
+      - name: Klucz podpisu (tylko z sekretów repozytorium; nigdy nie tworzymy nowego, bo inny klucz = koniec aktualizacji)
         env:
           KS_B64: ${{ secrets.DRUKUJ3D_KEYSTORE_BASE64 }}
           KS_SEC: ${{ secrets.DRUKUJ3D_KEYSTORE_PASSWORD }}
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > $RUNNER_TEMP/release.jks
-            echo "KS_PATH=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV; echo "KS_PASS=$KS_SEC" >> $GITHUB_ENV
-          else
-            # audyt de3de.pl 1.0: NIGDY nie tworzymy po cichu nowego klucza – inny klucz = koniec aktualizacji apki u klientów
-            if [ ! -f ~/d3klucz/k.jks ]; then echo "::error::Brak klucza podpisu w pamięci podręcznej – nie buduję."; exit 1; fi
-            echo "::add-mask::$(cat ~/d3klucz/h)"
-            echo "KS_PATH=$HOME/d3klucz/k.jks" >> $GITHUB_ENV; echo "KS_PASS=$(cat ~/d3klucz/h)" >> $GITHUB_ENV
-          fi
-          echo "KS_ALIAS=drukuj3d" >> $GITHUB_ENV
+          [ -n "$KS_B64" ] && [ -n "$KS_SEC" ] || { echo "::error::Brak sekretów z kluczem podpisu – nie buduję."; exit 1; }
+          echo "$KS_B64" | base64 -d > $RUNNER_TEMP/release.jks
+          echo "KS_PATH=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV; echo "KS_PASS=$KS_SEC" >> $GITHUB_ENV; echo "KS_ALIAS=drukuj3d" >> $GITHUB_ENV
       - name: Budowa APK
         working-directory: klient-android
         run: |
