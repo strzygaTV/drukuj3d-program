@@ -1,5 +1,5 @@
 {
- "aktualizacja": "2026-12-23T07:51:34.112Z",
+ "aktualizacja": "2026-12-23T14:10:58.169Z",
  "filamenty": [
   {
    "id": "mw3bjo8wjq0re",
@@ -213,5 +213,19 @@
   "yt": "https://www.youtube.com/@drukuj3d.bydgoszcz",
   "www": "https://de3de.pl",
   "miasto": "Bydgoszcz"
+ },
+ "odb": {
+  "t": "d3p-1o06011n0i4z1h345n5x",
+  "k": {
+   "alg": "RSA-OAEP-256",
+   "e": "AQAB",
+   "ext": true,
+   "key_ops": [
+    "encrypt"
+   ],
+   "kty": "RSA",
+   "n": "062OstJdNDRJIizXAwhOnHmLdR8dc2wR2el8RAMwZq-IeTBdqOzVytyxNtxJmjWlLzhG50McLzICpNMV6H6FraQBZow6MNozU6mHomJhIaqiq4hy9M9KLX_Ma3u0EBH2Vf_ixja7PWQYepy252rYXP6bTzP7IggvudxuvVkcSYCpvI7Xu1tHjM_0Jo2u27cLgKrG2wLVFfWxRnjtxjmjFHzBeUYSrCA7b3d-8OnmnhZ4r-Pbhbg0oDfbrZgf1R_I88ORPqEhBXp_WuRzPiW-xcDATdezwBMOmUMOQIqWZ8aI-vsuR_fCqD4gL1ynl6Hm8dK0lKVl1tfTbGIjw58tGw"
+  },
+  "e": "drukuj3dmtw@proton.me"
  }
 }
