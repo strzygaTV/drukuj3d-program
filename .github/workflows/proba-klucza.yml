@@ -1,0 +1,30 @@
+name: Próba klucza podpisu (tylko sprawdza, nic nie publikuje)
+# Sprawdza, czy sekrety DRUKUJ3D_KEYSTORE_* to na pewno klucz wydań apki klienta i Pogody. Nie korzysta z pamięci podręcznej.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3   # v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Klucz z sekretów
+        env:
+          KS_B64: ${{ secrets.DRUKUJ3D_KEYSTORE_BASE64 }}
+          KS_SEC: ${{ secrets.DRUKUJ3D_KEYSTORE_PASSWORD }}
+        run: |
+          [ -n "$KS_B64" ] && [ -n "$KS_SEC" ] || { echo "::error::Brak jednego z sekretów."; exit 1; }
+          echo "$KS_B64" | base64 -d > $RUNNER_TEMP/release.jks || { echo "::error::Sekret BASE64 jest uszkodzony."; exit 1; }
+          echo "KS_PATH=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV; echo "KS_PASS=$KS_SEC" >> $GITHUB_ENV; echo "KS_ALIAS=drukuj3d" >> $GITHUB_ENV
+      - name: Budowa apki klienta i sprawdzenie odcisku podpisu
+        working-directory: klient-android
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          mkdir -p app/src/main/assets && cp ../docs/index.html app/src/main/assets/index.html
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner verify --print-certs app/build/outputs/apk/release/app-release*.apk | grep -qi "SHA-256 digest: 9b855347fb64f0c31f538c3df455b767156b91886c6dd7f6fdabb3939417cfe5" || { echo "::error::Inny klucz podpisu niż wydania."; exit 1; }
+          echo "Klucz zgodny z wydaniami."
