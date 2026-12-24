@@ -1159,6 +1159,23 @@ html[data-theme="light"] #plOkno .plIn{background:#fff;color:#14181c;border-colo
 #plKontakt{font:inherit;text-align:left;cursor:pointer}#dlg{z-index:9100}
 .plSt{margin:8px 0;font-weight:600}.plSt.ok{color:var(--ok)}.plSt.zle{color:var(--kr)}.plKroki{padding-left:20px;line-height:2}#plLink{width:100%;box-sizing:border-box}
 </style><!--/PL1-->
+<!--SL1--><style id="sl1css">#slKarta{margin:0 0 16px;padding:14px;border:1px solid var(--k24ln,var(--line,#2A303C));border-radius:2px;background:var(--w14card,#141821);color:var(--w14txt,#F2F3F5);font-family:var(--w14ui,inherit)}
+#slKarta h3{margin:0 0 10px;font:700 1.24rem/1.1 var(--w14ui,inherit);text-transform:none;letter-spacing:0;color:inherit}
+#slF{display:flex;gap:8px}#slF{align-items:stretch}#slF :is(input,button){margin:0!important}#slF input{flex:1;min-width:0;min-height:46px;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase}#slF input::placeholder{text-transform:none;letter-spacing:0}
+#slF button,.slPacz a,.slPacz button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:0;border-radius:2px;background:#FBB03B;color:#15171C;font:700 1rem/1.1 var(--w14ui,inherit);text-decoration:none;cursor:pointer}
+#slKarta :is(button,a,input):focus-visible{outline:2px solid #FBB03B;outline-offset:2px}
+.slP,.slInfo{margin:8px 0 0;font-size:.92rem;line-height:1.4;color:var(--w14sub,#9AA6C2)}.slInfo{color:inherit}
+.slKr{list-style:none;margin:16px 0 0;padding:0}.slKr li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0;padding:0 0 16px 32px;color:var(--w14sub,#9AA6C2)}
+.slKr li::before{content:"";position:absolute;left:3px;top:3px;box-sizing:border-box;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:var(--w14card,#141821);z-index:1}
+.slKr li::after{content:"";position:absolute;left:10px;top:18px;bottom:-4px;width:2px;background:currentColor;opacity:.45}.slKr li:last-child::after{display:none}.slKr li:last-child{padding-bottom:4px}
+.slKr li.ok,.slKr li.teraz{color:var(--w14txt,#F2F3F5)}.slKr li.ok::before{background:#2EA860;border-color:#2EA860}.slKr li.teraz::before{background:#FBB03B;border-color:#FBB03B}
+.slKr b{font-size:1.05rem}.slKr small{font-size:.88rem;color:var(--w14sub,#9AA6C2)}.slKr span{flex-basis:100%;font-size:.92rem;color:var(--w14sub,#9AA6C2)}
+.slPacz{margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--k24ln,#2A303C)}.slPacz>span{display:block;color:var(--w14sub,#9AA6C2)}.slPacz>b{display:block;font-size:1.15rem;overflow-wrap:anywhere}
+.slPacz>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.slPacz button{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px var(--k24ln,#2A303C)}
+.slZap{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:.95rem;cursor:pointer}.slZap input{width:20px!important;height:20px!important;min-height:0!important;flex:none;margin:0}
+.slWl{margin:10px 0;padding:10px 0;border-top:1px solid var(--line,rgba(128,128,128,.3));border-bottom:1px solid var(--line,rgba(128,128,128,.3))}.slWlT{font-weight:700;margin-bottom:6px}
+.slWlR{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:.92rem}.slWlR b{white-space:nowrap}
+</style><!--/SL1-->
 </head>
 <body>
 
@@ -1596,7 +1613,7 @@ const ZASADY=`<h3 style="margin-top:0">Zasady korzystania i wyłączenie odpowie
 <p><b>Cel i podstawa.</b> Odpowiedź na wiadomość i przygotowanie wyceny (art. 6 ust. 1 lit. b RODO – działania przed zawarciem umowy), realizacja i rozliczenie zamówienia oraz prowadzenie ewidencji sprzedaży (art. 6 ust. 1 lit. b i c RODO), a w razie sporu – ustalenie, dochodzenie lub obrona roszczeń (art. 6 ust. 1 lit. f RODO).</p>
 <p><b>Jak długo.</b> Korespondencję, z której nie powstało zamówienie, usuwamy najpóźniej po 12 miesiącach. Dane z zamówień przechowujemy do upływu terminów przedawnienia roszczeń i obowiązków podatkowych (zwykle 5 lat od końca roku, w którym było zamówienie).</p>
 <p><b>Komu je powierzamy.</b> Dostawcy poczty e-mail Proton AG (Szwajcaria – kraj, który Komisja Europejska uznała za zapewniający odpowiedni stopień ochrony danych), firmie kurierskiej lub operatorowi pocztowemu przy wysyłce, a gdy piszesz przez Facebooka – także firmie Meta na jej zasadach. Gdy wysyłasz zapytanie z aplikacji lub strony i włączone jest przesyłanie projektów, zaszyfrowany projekt przechodzi przez usługę powiadomień ntfy.sh – nie ma ona dostępu do jego treści, a my odczytujemy go u siebie. Strona i aplikacja działają na serwerach GitHub (GitHub, Inc., USA, uczestnik programu EU-US Data Privacy Framework), który może zapisywać w logach dane techniczne, np. adres IP. Nie sprzedajemy danych i nie przekazujemy ich innym firmom w celach marketingowych.</p>
-<p><b>Liczniki i pamięć przeglądarki.</b> Strona i aplikacja anonimowo zliczają wejścia, pobrania i uruchomienia aplikacji oraz liczbę rozpoczętych wycen (tylko rodzaj oferty, np. „litery LED”), wysłanych zapytań i skopiowanych wycen – bez treści wycen, bez Twoich danych i bez identyfikatora urządzenia (liczy je GitHub jako pobrania pustych plików). Licznik wycen niczego nie zapisuje w Twojej przeglądarce ani telefonie. Właściciel może dostać z tych liczników anonimowe powiadomienie na telefon (np. „ktoś wycenia litery LED”) – nie wie, kim jesteś. W pamięci przeglądarki zapisują tylko daty ostatnich wizyt i uruchomień (żeby nie liczyć jednej osoby wiele razy), wybrany wygląd (jasny/ciemny) i ostatnie ustawienia promocji – nie służą do rozpoznania Ciebie. Komunikaty o promocjach, zmianach cen i nowościach wyskakują raz na wizytę (pamięć wizyty kasuje się po zamknięciu strony lub aplikacji); tylko gdy sam zaznaczysz „Nie pokazuj ponownie”, zapamiętujemy w przeglądarce, których komunikatów nie pokazywać. Nie używamy reklamowych plików cookie ani narzędzi śledzących. Nie podejmujemy decyzji automatycznie i nie profilujemy.</p>
+<p><b>Liczniki i pamięć przeglądarki.</b> Strona i aplikacja anonimowo zliczają wejścia, pobrania i uruchomienia aplikacji oraz liczbę rozpoczętych wycen (tylko rodzaj oferty, np. „litery LED”), wysłanych zapytań i skopiowanych wycen – bez treści wycen, bez Twoich danych i bez identyfikatora urządzenia (liczy je GitHub jako pobrania pustych plików). Licznik wycen niczego nie zapisuje w Twojej przeglądarce ani telefonie. Właściciel może dostać z tych liczników anonimowe powiadomienie na telefon (np. „ktoś wycenia litery LED”) – nie wie, kim jesteś. W pamięci przeglądarki zapisują tylko daty ostatnich wizyt i uruchomień (żeby nie liczyć jednej osoby wiele razy), wybrany wygląd (jasny/ciemny) i ostatnie ustawienia promocji – nie służą do rozpoznania Ciebie. Komunikaty o promocjach, zmianach cen i nowościach wyskakują raz na wizytę (pamięć wizyty kasuje się po zamknięciu strony lub aplikacji); tylko gdy sam zaznaczysz „Nie pokazuj ponownie”, zapamiętujemy w przeglądarce, których komunikatów nie pokazywać. Śledzenie zamówienia: etap zamówienia, daty i numer paczki publikujemy tylko w postaci zaszyfrowanej numerem śledzenia, który dostajesz od nas – bez imienia, adresu, treści i ceny zamówienia; numer zapamiętujemy w przeglądarce tylko, gdy sam zaznaczysz „Zapamiętaj to zamówienie”. Nie używamy reklamowych plików cookie ani narzędzi śledzących. Nie podejmujemy decyzji automatycznie i nie profilujemy.</p>
 <p><b>Twoje prawa.</b> Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia, a także sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie. Masz też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa). Podanie danych jest dobrowolne, ale bez nich nie odpowiemy ani nie zrealizujemy zamówienia.</p>
 <p><b>8. Prawa konsumenta.</b> Żadne z powyższych postanowień nie wyłącza ani nie ogranicza praw, które przysługują konsumentowi na podstawie bezwzględnie obowiązujących przepisów prawa.</p>
 <p><b>9. Ogólne Warunki Zamówień (wydruki 3D).</b> Obowiązują przy każdym zamówieniu. Składając zamówienie, akceptujesz je.</p>
@@ -17932,5 +17949,98 @@ function start(){ const k=document.getElementById("cKontakt"); if(k) new Mutatio
 if(document.readyState==="complete") setTimeout(start,300); else addEventListener("load",()=>setTimeout(start,300));
 })();
 </script><!--/PL1JS-->
+<!--SL1JS--><script>/* ===== SL1 – śledzenie zamówienia i numer paczki (wspólne: strona/apka klienta, program właściciela, Biuro) =====
+   Właściciel zapisuje w publicznym repo plik sledzenie.json. Każdy wpis jest zaszyfrowany numerem śledzenia, który zna tylko klient
+   (12 losowych znaków, PBKDF2 → AES-GCM). W pliku nie widać, ile jest zleceń (dopełniony losowymi wpisami do wielokrotności 64),
+   czyje są ani na jakim są etapie; przy każdym zapisie zmienia się sól, więc nie da się też śledzić pojedynczego wpisu.
+   W środku wpisu jest tylko etap, daty etapów, dzień wpłaty i – po wysłaniu – przewoźnik z numerem paczki. Bez nazwisk, cen i opisów. */
+const SL=(()=>{
+const ALF="23456789ABCDEFGHJKMNPQRSTVWXYZ", DL=12, PACZKA=64, ROZMIAR=320, PROBY=150000;
+const te=new TextEncoder(), td=new TextDecoder();
+const PRZEW=[["inpost","InPost (Paczkomat / kurier)","https://inpost.pl/sledzenie-przesylek?number="],["dpd","DPD","https://tracktrace.dpd.com.pl/parcelDetails?p1="],
+  ["orlen","ORLEN Paczka","https://www.orlenpaczka.pl/sledz-paczke/?numer="],["dhl","DHL","https://sprawdz.dhl.com.pl/laststatus.aspx?NR1="],
+  ["poczta","Poczta Polska / Pocztex","https://emonitoring.poczta-polska.pl/?numer="],["gls","GLS","https://gls-group.eu/PL/pl/sledzenie-paczek?match="],["inny","Inny przewoźnik",""]];
+const ETAPY=["nowe","druk","gotowe","wydane","anul"];
+const b64=u=>{ let s=""; u=new Uint8Array(u); for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); };
+const zB64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const los=n=>crypto.getRandomValues(new Uint8Array(n));
+/* numer śledzenia: 7K4M-9QXT-2HVP; wpis klienta bez względu na wielkość liter, spacje i myślniki */
+function norm(s){ s=String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""); return s.length===DL&&[...s].every(c=>ALF.includes(c))?s:""; }
+const ladny=s=>{ s=norm(s); return s?s.slice(0,4)+"-"+s.slice(4,8)+"-"+s.slice(8):""; };
+function nowy(){ let o=""; while(o.length<DL) for(const b of los(24)) if(b<240&&o.length<DL) o+=ALF[b%30]; return o; }   // 240 = 8·30, bez przechyłu
+const link=s=>"https://de3de.pl/#sledz="+ladny(s);
+/* przewoźnik i numer paczki */
+const pNr=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,40);
+const pZnany=f=>PRZEW.some(x=>x[0]===f);
+const pNazwa=f=>f==="inpost"?"InPost":(PRZEW.find(x=>x[0]===f)||PRZEW[PRZEW.length-1])[1];
+const pLink=(f,n)=>{ const p=PRZEW.find(x=>x[0]===f); n=pNr(n); return p&&p[2]&&n?p[2]+n:""; };
+function pZgadnij(n){ n=pNr(n); return /^\d{24}$/.test(n)?"inpost":/^\d{13}[A-Z]$/.test(n)?"dpd":/^\d{20}$/.test(n)||/^[A-Z]{2}\d{9}PL$/.test(n)?"poczta":""; }
+/* klucze z numeru (liczone raz na numer) */
+const KL=new Map();
+function klucze(nr){ if(!KL.has(nr)) KL.set(nr,(async()=>{ const m=await crypto.subtle.importKey("raw",te.encode(nr),"PBKDF2",false,["deriveBits"]);
+    const b=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode("DRUKUJ3D-sledzenie-1"),iterations:PROBY},m,512));
+    return {k:await crypto.subtle.importKey("raw",b.slice(0,32),"AES-GCM",false,["encrypt","decrypt"]),i:b.slice(32)}; })()); return KL.get(nr); }
+async function idWpisu(kl,sol){ const s=te.encode(sol), u=new Uint8Array(kl.i.length+s.length); u.set(kl.i); u.set(s,kl.i.length); return b64((await crypto.subtle.digest("SHA-256",u)).slice(0,18)); }
+/* tylko znane pola – tak samo przy zapisie i przy odczycie */
+const data=d=>/^20\d\d-\d\d-\d\d$/.test(d)?d:"";
+function czysc(o){ o=o&&typeof o==="object"?o:{}; const e=ETAPY.includes(o.e)?o.e:"nowe", d={}; ETAPY.forEach(k=>{ const x=data(o.d&&o.d[k]); if(x) d[k]=x; });
+  const r={e,d}; if(e==="wydane"&&o.p&&typeof o.p==="object"&&pNr(o.p.n)) r.p={f:pZnany(o.p.f)?o.p.f:"inny",n:pNr(o.p.n)}; if(data(o.o)) r.o=o.o; return r; }
+async function zapakuj(lista,podpis){ const sol=b64(los(12)), w=[];
+  for(const x of lista){ const kl=await klucze(x.nr), iv=los(12), t=te.encode(JSON.stringify(czysc(x))), u=new Uint8Array(ROZMIAR).fill(32); if(t.length>ROZMIAR) throw new Error("wpis za długi"); u.set(t);
+    const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},kl.k,u)), c=new Uint8Array(12+ct.length); c.set(iv); c.set(ct,12); w.push([await idWpisu(kl,sol),b64(c)]); }
+  const ile=Math.max(1,Math.ceil(w.length/PACZKA))*PACZKA; while(w.length<ile) w.push([b64(los(18)),b64(los(12+ROZMIAR+16))]);
+  w.sort((a,b)=>a[0]<b[0]?-1:1); return {v:1,s:sol,h:podpis,z:Object.fromEntries(w)}; }
+async function szukaj(plik,nr){ nr=norm(nr); if(!nr||!plik||!plik.z||typeof plik.s!=="string") return null; const kl=await klucze(nr), id=await idWpisu(kl,plik.s);
+  if(!Object.prototype.hasOwnProperty.call(plik.z,id)) return null; const c=zB64(String(plik.z[id]));
+  try{ return czysc(JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:c.slice(0,12)},kl.k,c.slice(12))))); }catch(e){ return null; } }
+const skrot=async t=>b64(await crypto.subtle.digest("SHA-256",te.encode(t)));
+return {PRZEW,ETAPY,norm,ladny,nowy,link,pNr,pZnany,pNazwa,pLink,pZgadnij,czysc,zapakuj,szukaj,skrot,b64,los}; })();
+/* ===== SL1 – strona de3de.pl i apka klienta: „Śledź zamówienie” ===== */
+(function(){
+if(typeof STRONA==="undefined"||!STRONA) return;
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LK="d3sl_nr", PLIK="https://raw.githubusercontent.com/strzygaTV/drukuj3d-program/main/sledzenie.json?t=";
+const $i=id=>document.getElementById(id);
+const KROKI=[["nowe","Przyjęte","Zamówienie jest u nas. Druk zaczynamy po akceptacji i wpłacie."],["druk","W druku","Pracujemy nad Twoim zamówieniem."],["gotowe","Gotowe do wysyłki","Wydruk jest gotowy i czeka na nadanie."],["wydane","Wysłane","Paczka jest w drodze."]];
+const zap=()=>{ try{ return SL.norm(localStorage.getItem(LK)); }catch(e){ return ""; } };
+const zapisz=n=>{ try{ if(n) localStorage.setItem(LK,n); else localStorage.removeItem(LK); }catch(e){} };
+const dm=d=>d?+d.slice(8)+"."+d.slice(5,7)+"."+d.slice(0,4):"";
+const zHash=h=>{ const m=/^#?sledz(?:=([^&]*))?$/i.exec(String(h||"")); if(!m) return null; let n=m[1]||""; try{ n=decodeURIComponent(n); }catch(e){} return n; };
+function karta(){ let k=$i("slKarta"); if(k) return k; const za=$i("kw174")||document.querySelector(".w14zam")||$i("oferty"); if(!za) return null;
+  k=document.createElement("section"); k.id="slKarta"; k.setAttribute("aria-label","Śledzenie zamówienia");
+  k.innerHTML=`<h3>Śledź zamówienie</h3><form id="slF"><input id="slNr" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="np. 7K4M-9QXT-2HVP" aria-label="Numer śledzenia"><button type="submit">Sprawdź</button></form>
+   <p class="slP">Numer śledzenia jest w wiadomości z potwierdzeniem zamówienia.</p><div id="slWyn" aria-live="polite"></div>`;
+  za.after(k); $i("slF").addEventListener("submit",e=>{ e.preventDefault(); sprawdz($i("slNr").value); }); return k; }
+function wynik(o,nr){ if(o.e==="anul") return `<div class="slInfo">To zamówienie zostało anulowane${o.d.anul?" "+dm(o.d.anul):""}. W razie pytań napisz do nas.</div>`;
+  const n=KROKI.findIndex(x=>x[0]===o.e), p=o.p, l=p&&SL.pLink(p.f,p.n);
+  return `<ol class="slKr">${KROKI.map(([k,t,op],i)=>{ if(k==="wydane"&&n===3&&!p){ t="Wysłane lub wydane"; op="Zamówienie opuściło pracownię."; }
+     if(k==="nowe"&&n===0&&o.o) op="Mamy Twoją wpłatę. Niedługo zaczynamy druk.";
+     return `<li class="${i<n||n===3?"ok":i===n?"teraz":""}"${i===n?' aria-current="step"':""}><b>${t}</b>${(i<=n)&&o.d[k]?`<small>${dm(o.d[k])}</small>`:""}${i===n?`<span>${op}</span>`:""}</li>`; }).join("")}</ol>${o.o?`<p class="slP">Wpłata zaksięgowana: ${dm(o.o)}</p>`:""}
+   ${p?`<div class="slPacz"><span>${E(SL.pNazwa(p.f))}</span><b>${E(p.n)}</b><div><button type="button" data-slk="${E(p.n)}">Kopiuj numer paczki</button>${l?`<a href="${E(l)}" target="_blank" rel="noopener">Śledź paczkę</a>`:""}</div></div>`:""}
+   <label class="slZap"><input type="checkbox" id="slPam"${zap()===nr?" checked":""}> Zapamiętaj to zamówienie na tym urządzeniu</label>`; }
+let nrZ=0;
+async function sprawdz(wpis,cicho){ if(!karta()) return; const w=$i("slWyn"), nr=SL.norm(wpis), moje=++nrZ;
+  if(!nr){ w.innerHTML=`<div class="slInfo">${/^\s*Z\d\d-?\d+\s*$/i.test(wpis)?"To jest numer zamówienia. Wpisz numer śledzenia z tej samej wiadomości, np. 7K4M-9QXT-2HVP.":"Numer śledzenia ma 12 znaków, np. 7K4M-9QXT-2HVP. Sprawdź, czy jest wpisany w całości."}</div>`; return; }
+  $i("slNr").value=SL.ladny(nr); if(!cicho) w.innerHTML=`<div class="slInfo">Sprawdzam…</div>`; let h;
+  try{ const r=await fetch(PLIK+Date.now(),{cache:"no-store"}); if(!r.ok&&r.status!==404) throw new Error(r.status); const o=r.ok?await SL.szukaj(await r.json(),nr):null;
+    h=o?wynik(o,nr):`<div class="slInfo">Nie znaleźliśmy zamówienia o tym numerze. Sprawdź, czy numer się zgadza. Nowe zamówienie pojawia się tu po kilku minutach, a zakończone znika po 60 dniach.</div>`; }
+  catch(e){ h=`<div class="slInfo">Nie udało się sprawdzić zamówienia. Sprawdź połączenie z internetem i spróbuj ponownie.</div>`; }
+  if(moje!==nrZ) return; w.innerHTML=h;
+  const c=$i("slPam"); if(c) c.onchange=()=>zapisz(c.checked?nr:"");
+  const k=w.querySelector("[data-slk]"); if(k) k.onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(k.dataset.slk):Promise.reject()).then(()=>toast("Skopiowano numer paczki"),()=>toast("Numer paczki: "+k.dataset.slk)); }
+function pokaz(nr){ try{ if(!$i("v-cennik").classList.contains("on")) go("cennik"); }catch(e){} const k=karta(); if(!k) return; setTimeout(()=>k.scrollIntoView({behavior:"smooth",block:"center"}),150); if(nr) sprawdz(nr); else $i("slNr").focus({preventScroll:true}); }
+window.slPokaz=pokaz;
+/* menu ☰ */
+function menu(){ const m=$i("menuNav"); if(!m||m.querySelector("[data-slm]")) return; const b=document.createElement("button"); b.type="button"; b.dataset.slm="1";
+  b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>Śledź zamówienie';
+  b.onclick=()=>{ menuZamknij(); pokaz(""); }; m.appendChild(b); }
+const _rn=renderNav; renderNav=function(){ const r=_rn.apply(this,arguments); try{ menu(); }catch(e){} return r; };
+const cel=zHash(window.__w14h||location.hash);
+addEventListener("hashchange",e=>{ const n=zHash("#"+(String(e.newURL||"").split("#")[1]||"")); if(n!==null) setTimeout(()=>pokaz(n),80); });
+function start(){ karta(); menu(); if(cel!==null) setTimeout(()=>pokaz(cel),600); else if(zap()) sprawdz(zap(),true); }
+if(document.readyState==="complete") setTimeout(start,500); else addEventListener("load",()=>setTimeout(start,500));
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&$i("slPam")&&$i("slPam").checked) sprawdz(zap(),true); });
+})();
+</script><!--/SL1JS-->
 </body>
 </html>
