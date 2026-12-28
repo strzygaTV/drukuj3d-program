@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 1.8.38: teksty apki klienta. values = angielski (telefon w innym języku), values-pl, values-de. Nowy tekst dopisać w trzech plikach. -->
 <resources>
-    <string name="wid_kl_opis">DRUKUJ 3D na ekranie głównym: aktualne promocje i nowości, oferta (druk z pliku, litery LED, kasetony, witraże, lampy, skan 3D) i kontakt jednym dotknięciem</string>
+    <string name="wid_kl_opis">DRUKUJ 3D on your home screen: current offers and news, services (printing from a file, LED letters, lightboxes, stained-glass-style panels, lamps, 3D scanning) and contact in one tap</string>
+    <string name="wid_nazwa">DRUKUJ 3D – services</string>
+    <string name="k_druk">Print from file</string>
+    <string name="k_litery">LED letters</string>
+    <string name="k_kasetony">Lightboxes and neon</string>
+    <string name="k_witraze">3D stained-glass style</string>
+    <string name="k_lampy">3D lamps</string>
+    <string name="k_skan">3D scanning</string>
+    <string name="wycen_dl">Get a print quote →</string>
+    <string name="wycen_kr">Quote →</string>
+    <string name="wycen">Quote</string>
+    <string name="wizual">images are visualisations</string>
+    <string name="zadzwon">Call</string>
+    <string name="zobacz">View</string>
+    <string name="sprawdz">Check</string>
+    <string name="katalog">Catalogue</string>
+    <string name="t_promocja">SPECIAL OFFER</string>
+    <string name="t_ceny">PRICE CHANGE</string>
+    <string name="t_produkt">NEW PRODUCT</string>
+    <string name="t_oferta">NEW SERVICE</string>
+    <string name="t_info">INFORMATION</string>
+    <string name="do_dnia">until %1$s</string>
+    <string name="data_wzor">d MMM</string>
+    <string name="kod_tytul">−%1$d%% on your first order</string>
+    <string name="kod_tresc">App code %1$s%2$s is added to your quote automatically</string>
+    <string name="kod_maks">" (max. %1$d PLN)"</string>
+    <string name="wiad_wa">"Hello, I am writing from de3de.pl (DRUKUJ 3D) about: "</string>
+    <string name="temat">Zapytanie / Enquiry – DRUKUJ 3D (de3de.pl)</string>
+    <string name="wybierz_plik">Choose a model file</string>
 </resources>

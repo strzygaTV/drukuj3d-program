@@ -16,7 +16,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /**
- * DRUKUJ 3D – aplikacja dla klientów (wersja 1.5.36). Pokazuje stronę z cennikiem i wyceną.
+ * DRUKUJ 3D – aplikacja dla klientów (wersja 1.8.38). Pokazuje stronę z cennikiem i wyceną.
  * Najpierw próbuje wersji z internetu (zawsze aktualna), a bez sieci otwiera kopię zapisaną w aplikacji.
  * Uprawnienia: tylko INTERNET. Żadnych danych właściciela.
  */
@@ -36,7 +36,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String kanal() { return "2026112134"; }
         /** Numer wersji aplikacji – strona porównuje go z najnowszym wydaniem i proponuje aktualizację. */
         @JavascriptInterface public long kod() {
-            try { return getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode(); } catch (Exception e) { return 0; }
+            try {
+                android.content.pm.PackageInfo i = getPackageManager().getPackageInfo(getPackageName(), 0);
+                return android.os.Build.VERSION.SDK_INT >= 28 ? i.getLongVersionCode() : i.versionCode;   // Android 8 nie zna getLongVersionCode
+            } catch (Exception e) { return 0; }
+        }
+        /** 1.8.38: język wybrany na stronie – ten sam ma mieć widget i kopia bez internetu. Tylko pl, en, de. */
+        @JavascriptInterface public void jezyk(final String j) {
+            if (j == null || !j.matches("pl|en|de") || j.equals(WidzetKlient.jezyk(MainActivity.this))) return;
+            getSharedPreferences(WidzetKlient.PREFS, MODE_PRIVATE).edit().putString("jezyk", j).apply();
+            runOnUiThread(() -> WidzetKlient.odswiezWszystkie(getApplicationContext()));
         }
         /** 1.5.27: kolor pasków systemowych zgodny ze skórką strony (jasna/ciemna). Przyjmuje tylko #RRGGBB. */
         @JavascriptInterface public void pasek(final String kolor) {
@@ -95,11 +104,11 @@ public class MainActivity extends Activity {
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-                if (r.isForMainFrame() && !offline) { offline = true; v.loadUrl(OFFLINE + sekcja(getIntent())); }
+                if (r.isForMainFrame() && !offline) { offline = true; v.loadUrl(kopia(getIntent())); }
             }
             @Override
             public void onReceivedHttpError(WebView v, WebResourceRequest r, android.webkit.WebResourceResponse resp) {
-                if (r.isForMainFrame() && !offline) { offline = true; v.loadUrl(OFFLINE + sekcja(getIntent())); }
+                if (r.isForMainFrame() && !offline) { offline = true; v.loadUrl(kopia(getIntent())); }
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -110,7 +119,7 @@ public class MainActivity extends Activity {
                 Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
                 pick.addCategory(Intent.CATEGORY_OPENABLE);
                 pick.setType("*/*");                                  // pliki STL / OBJ / 3MF nie mają stałego typu MIME
-                try { startActivityForResult(Intent.createChooser(pick, "Wybierz plik modelu"), 7); }
+                try { startActivityForResult(Intent.createChooser(pick, WidzetKlient.teksty(MainActivity.this).getString(R.string.wybierz_plik)), 7); }
                 catch (ActivityNotFoundException e) { fileCallback = null; return false; }
                 return true;
             }
@@ -133,6 +142,12 @@ public class MainActivity extends Activity {
         super.onPause();
     }
 
+    /** kopia strony zapisana w apce, w języku wybranym wcześniej na stronie */
+    private String kopia(Intent i) {
+        String j = WidzetKlient.jezyk(this);
+        return OFFLINE + (j.isEmpty() ? "" : "?lang=" + j) + sekcja(i);
+    }
+
     /** 1.5.36: kafle widgetu otwierają konkretną ofertę (de3de.pl/#litery itp.). Tylko małe litery – nic innego nie wchodzi do adresu. */
     private static String sekcja(Intent i) {
         String s = i != null ? i.getStringExtra("sekcja") : null;
@@ -144,7 +159,7 @@ public class MainActivity extends Activity {
         super.onNewIntent(intent);
         String h = sekcja(intent);
         if (web != null && !h.isEmpty()) {
-            if (offline) web.loadUrl(OFFLINE + h);
+            if (offline) web.loadUrl(kopia(intent));
             else web.evaluateJavascript("location.hash='" + h.substring(1) + "'", null);
         }
     }

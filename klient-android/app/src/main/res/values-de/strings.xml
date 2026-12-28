@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.8.38: teksty apki klienta. values = angielski (telefon w innym języku), values-pl, values-de. Nowy tekst dopisać w trzech plikach. -->
+<resources>
+    <string name="wid_kl_opis">DRUKUJ 3D auf dem Startbildschirm: aktuelle Aktionen und Neuheiten, Angebot (Druck aus Datei, LED-Buchstaben, Leuchtkästen, Fensterbilder im Buntglasstil, Lampen, 3D-Scan) und Kontakt mit einem Tipp</string>
+    <string name="wid_nazwa">DRUKUJ 3D – Angebot</string>
+    <string name="k_druk">Druck aus Datei</string>
+    <string name="k_litery">LED-Buchstaben</string>
+    <string name="k_kasetony">Leuchtkästen, Neon</string>
+    <string name="k_witraze">3D-Fensterbilder</string>
+    <string name="k_lampy">3D-Lampen</string>
+    <string name="k_skan">3D-Scan</string>
+    <string name="wycen_dl">Druckpreis →</string>
+    <string name="wycen_kr">Preis →</string>
+    <string name="wycen">Preis</string>
+    <string name="wizual">Bilder sind Visualisierungen</string>
+    <string name="zadzwon">Anrufen</string>
+    <string name="zobacz">Ansehen</string>
+    <string name="sprawdz">Prüfen</string>
+    <string name="katalog">Katalog</string>
+    <string name="t_promocja">AKTION</string>
+    <string name="t_ceny">PREISÄNDERUNG</string>
+    <string name="t_produkt">NEUES PRODUKT</string>
+    <string name="t_oferta">NEUES ANGEBOT</string>
+    <string name="t_info">INFORMATION</string>
+    <string name="do_dnia">bis %1$s</string>
+    <string name="data_wzor">d. MMM</string>
+    <string name="kod_tytul">−%1$d %% auf die erste Bestellung</string>
+    <string name="kod_tresc">App-Code %1$s%2$s wird automatisch zum Angebot hinzugefügt</string>
+    <string name="kod_maks">" (max. %1$d PLN)"</string>
+    <string name="wiad_wa">"Guten Tag, ich schreibe über de3de.pl (DRUKUJ 3D) wegen: "</string>
+    <string name="temat">Zapytanie / Anfrage – DRUKUJ 3D (de3de.pl)</string>
+    <string name="wybierz_plik">Modelldatei auswählen</string>
+</resources>

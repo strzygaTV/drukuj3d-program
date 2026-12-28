@@ -7,7 +7,7 @@
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity>
         <!-- 1.5.36: widget z ofertą na ekranie głównym (bez danych, bez dodatkowych uprawnień) -->
-        <receiver android:name=".WidzetKlient" android:exported="false" android:label="DRUKUJ 3D – oferta">
+        <receiver android:name=".WidzetKlient" android:exported="false" android:label="@string/wid_nazwa">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widzet_kl_info" />
         </receiver>

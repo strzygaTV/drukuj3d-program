@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.8.38: teksty apki klienta. values = angielski (telefon w innym języku), values-pl, values-de. Nowy tekst dopisać w trzech plikach. -->
+<resources>
+    <string name="wid_kl_opis">DRUKUJ 3D na ekranie głównym: aktualne promocje i nowości, oferta (druk z pliku, litery LED, kasetony, witraże, lampy, skan 3D) i kontakt jednym dotknięciem</string>
+    <string name="wid_nazwa">DRUKUJ 3D – oferta</string>
+    <string name="k_druk">Druk z pliku</string>
+    <string name="k_litery">Litery LED</string>
+    <string name="k_kasetony">Kasetony i neony</string>
+    <string name="k_witraze">Witraże 3D</string>
+    <string name="k_lampy">Lampy 3D</string>
+    <string name="k_skan">Skan 3D</string>
+    <string name="wycen_dl">Wyceń wydruk →</string>
+    <string name="wycen_kr">Wyceń →</string>
+    <string name="wycen">Wyceń</string>
+    <string name="wizual">zdjęcia to wizualizacje</string>
+    <string name="zadzwon">Zadzwoń</string>
+    <string name="zobacz">Zobacz</string>
+    <string name="sprawdz">Sprawdź</string>
+    <string name="katalog">Katalog</string>
+    <string name="t_promocja">PROMOCJA</string>
+    <string name="t_ceny">ZMIANA CEN</string>
+    <string name="t_produkt">NOWY PRODUKT</string>
+    <string name="t_oferta">NOWA OFERTA</string>
+    <string name="t_info">INFORMACJA</string>
+    <string name="do_dnia">do %1$s</string>
+    <string name="data_wzor">d.MM</string>
+    <string name="kod_tytul">−%1$d%% na pierwsze zamówienie</string>
+    <string name="kod_tresc">Kod z aplikacji %1$s%2$s dopisze się sam do wyceny</string>
+    <string name="kod_maks">" (maks. %1$d zł)"</string>
+    <string name="wiad_wa">"Dzień dobry, piszę z widgetu DRUKUJ 3D (de3de.pl). "</string>
+    <string name="temat">Zapytanie – DRUKUJ 3D (de3de.pl)</string>
+    <string name="wybierz_plik">Wybierz plik modelu</string>
+</resources>
