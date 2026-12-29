@@ -39,7 +39,7 @@ jobs:
           gh release view beta >/dev/null 2>&1 || gh release create beta --title "DRUKUJ 3D – aplikacja dla klientów (beta)" --notes "Wersja testowa. Pobierz plik APK, otwórz go na telefonie z Androidem i zezwól na instalację." --latest
           gh release upload beta DRUKUJ3D-klient-beta.apk --clobber
           # kod=N w opisie: strona porównuje go z numerem zainstalowanej apki i proponuje aktualizację
-          gh release edit beta --title "DRUKUJ 3D – aplikacja dla klientów 1.8.38" --notes "Wersja 1.8.38 – po polsku, angielsku i niemiecku, także bez internetu i w widgecie. Pobierz plik APK, otwórz go na telefonie z Androidem i zezwól na instalację. Aplikacja pokazuje zawsze aktualną ofertę ze strony. kod=${GITHUB_RUN_NUMBER}"
+          gh release edit beta --title "DRUKUJ 3D – aplikacja dla klientów 2.0" --notes "Wersja 2.0 – po polsku, angielsku i niemiecku, także bez internetu i w widgecie. Pobierz plik APK, otwórz go na telefonie z Androidem i zezwól na instalację. Aplikacja pokazuje zawsze aktualną ofertę ze strony. kod=${GITHUB_RUN_NUMBER}"
       - name: Znaczniki wydań na bieżący stan (stare wskazywały na starą migawkę repozytorium)
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"

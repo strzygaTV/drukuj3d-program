@@ -16,7 +16,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /**
- * DRUKUJ 3D – aplikacja dla klientów (wersja 1.8.38). Pokazuje stronę z cennikiem i wyceną.
+ * DRUKUJ 3D – aplikacja dla klientów (wersja 2.0). Pokazuje stronę z cennikiem i wyceną.
  * Najpierw próbuje wersji z internetu (zawsze aktualna), a bez sieci otwiera kopię zapisaną w aplikacji.
  * Uprawnienia: tylko INTERNET. Żadnych danych właściciela.
  */
