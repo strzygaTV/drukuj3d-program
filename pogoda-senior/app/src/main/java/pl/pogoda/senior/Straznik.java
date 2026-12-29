@@ -73,11 +73,15 @@ public class Straznik extends JobService {
     @Override public boolean onStopJob(JobParameters p) { return true; }
 
     static String pobierz(String u) throws Exception {
+        // audyt 29.12: tylko szyfrowane połączenie i najwyżej 2 MB – zła odpowiedź serwera nie wyłączy ostrzeżeń
+        // (przekierowania zostają: opis wersji na GitHubie przychodzi przez przekierowanie, a Android nie przejdzie z https na http)
+        if (u == null || !u.startsWith("https://")) throw new Exception("tylko https");
         HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
         c.setConnectTimeout(15000); c.setReadTimeout(20000); c.setRequestProperty("User-Agent", "Pogoda");
         if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
         try (InputStream in = c.getInputStream(); ByteArrayOutputStream o = new ByteArrayOutputStream()) {
-            byte[] b = new byte[16384]; int n; while ((n = in.read(b)) > 0) o.write(b, 0, n);
+            byte[] b = new byte[16384]; int n;
+            while ((n = in.read(b)) > 0) { o.write(b, 0, n); if (o.size() > 2_000_000) throw new Exception("za duża odpowiedź"); }
             return o.toString("UTF-8");
         }
     }
