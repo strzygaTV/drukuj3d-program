@@ -2662,7 +2662,8 @@ const wwwHost=u=>{ try{ return new URL(wwwN(u)).hostname.replace(/^www\./,""); }
 const wwwTu=u=>{ try{ return /^https?:$/.test(location.protocol)&&wwwHost(u)===location.hostname.replace(/^www\./,""); }catch(e){ return false; } };
 function wwwKlik(u){ u=wwwN(u); if(!u) return; if(!wwwTu(u)){ otworzUrl(u); return; }   // już jesteśmy na tej stronie (de3de.pl / apka klienta) – kopiujemy adres
   const ok=()=>toast("Skopiowano adres "+wwwHost(u)+" – wyślij go znajomym"); try{ navigator.clipboard.writeText(u).then(ok,()=>toast(wwwHost(u))); }catch(e){ toast(wwwHost(u)); } }
-const kontakt=()=>{ const k={...KONTAKT_DEF,...(S.settings.kontakt||{})}; if(!k.fb) k.fb=KONTAKT_DEF.fb; if(!k.yt) k.yt=KONTAKT_DEF.yt; k.www=wwwN(k.www||KONTAKT_DEF.www); if(!k.email) k.email=KONTAKT_DEF.email; if(!k.tel||/881\D*598\D*301/.test(String(k.tel))) k.tel=KONTAKT_DEF.tel; return k; };
+const linkOk=u=>typeof u==="string"&&/^https?:\/\/[^\s"'<>`\\]+$/i.test(u.trim());
+const kontakt=()=>{ const k={...KONTAKT_DEF,...(S.settings.kontakt||{})}; if(!linkOk(k.fb)) k.fb=KONTAKT_DEF.fb; if(!linkOk(k.yt)) k.yt=KONTAKT_DEF.yt; k.www=wwwN(k.www||KONTAKT_DEF.www); if(!k.email) k.email=KONTAKT_DEF.email; if(!k.tel||/881\D*598\D*301/.test(String(k.tel))) k.tel=KONTAKT_DEF.tel; return k; };
 function mailDo(temat,tresc){ location.href="mailto:"+kontakt().email+"?subject="+encodeURIComponent(temat)+"&body="+encodeURIComponent(tresc); }
 /* ===== TERMINY REALIZACJI (2026112123): widełki w dniach roboczych, zależne od zlecenia ===== */
 Object.assign(USL_DEF,{kol:0});
@@ -3666,7 +3667,8 @@ function renderCfs(){ const el=$("#cfsSlots"); if(!el) return; const P=S.printer
   if(!document.body.classList.contains("client")) $$("#cfsSlots [data-slot]").forEach(d=>d.onclick=()=>{ const s=c.slots.find(x=>slotKey(x)===d.dataset.slot); if(!s) return;
     zmienSloty([{s,teraz:S.filaments.find(f=>f.drk===slotKey(s)),c:S.filaments.map(x=>({x,sc:dopasuj(x,s)})).sort((a,b)=>b.sc-a.sc)}]); }); }
 $("#cfsRead").onclick=()=>prnSync(false);
-const otworzUrl=u=>{ if(window.Android||window.KlientApp) location.href=u; else window.open(u,"_blank","noopener"); };
+const otworzUrl=u=>{ u=String(u||"").trim(); if(!/^https?:\/\//i.test(u)) return;   /* audyt 29.12: tylko zwykłe adresy stron */
+  if(window.Android||window.KlientApp) location.href=u; else window.open(u,"_blank","noopener"); };
 const ipDruk=()=>(($("#cfsIp")&&$("#cfsIp").value.trim())||S.settings.drukarkaIP||"");
 $("#cfsPanel").onclick=()=>{ const ip=ipDruk(); if(!ip){ toast("Wpisz IP drukarki"); return; } otworzUrl("http://"+ip+"/"); };
 $("#cfsFluidd").onclick=()=>{ const ip=ipDruk(); if(!ip){ toast("Wpisz IP drukarki"); return; } otworzUrl("http://"+ip+":4408/"); };
