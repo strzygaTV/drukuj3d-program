@@ -68,6 +68,8 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if ("appassets.androidplatform.net".equals(u.getHost())) return false;
+                String sch = u.getScheme() == null ? "" : u.getScheme().toLowerCase(java.util.Locale.ROOT);
+                if (!sch.equals("https") && !sch.equals("http")) return true;   // audyt 29.12: na zewnątrz tylko zwykłe strony (IMGW), nigdy file:, content:, intent:
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (ActivityNotFoundException e) { }
                 return true;   // linki zewnętrzne (IMGW) w przeglądarce
             }
