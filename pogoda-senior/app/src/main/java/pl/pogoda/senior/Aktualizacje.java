@@ -57,6 +57,7 @@ public class Aktualizacje {
         String u = url;
         for (int k = 0; k < 6; k++) {
             if (u == null || !u.startsWith("https://")) throw new Exception("tylko https");
+            if (!zGitHuba(u)) throw new Exception("dozwolony tylko GitHub");   // audyt 29.12: plik aktualizacji i przekierowania tylko z GitHuba
             HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
             c.setInstanceFollowRedirects(false); c.setConnectTimeout(15000); c.setReadTimeout(60000);
             c.setRequestProperty("User-Agent", "Pogoda");
@@ -69,6 +70,14 @@ public class Aktualizacje {
             return;
         }
         throw new Exception("za dużo przekierowań");
+    }
+
+    static boolean zGitHuba(String u) {
+        try {
+            java.net.URI x = new java.net.URI(u);
+            String h = x.getUserInfo() != null || x.getHost() == null ? "" : x.getHost().toLowerCase(java.util.Locale.ROOT);
+            return h.equals("github.com") || h.endsWith(".githubusercontent.com");
+        } catch (Exception e) { return false; }
     }
 
     /** Zanim Android dostanie plik: ta sama apka, nowsza wersja i ten sam klucz podpisu. Zwraca opis błędu albo null.
