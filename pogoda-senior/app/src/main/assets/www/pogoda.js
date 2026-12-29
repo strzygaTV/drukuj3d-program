@@ -79,14 +79,19 @@ const godzT=t=>new Date(t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-
 const slSt=x=>{ const v=Math.round(x); const a=Math.abs(v); const s=(v<0?"minus ":"")+a; return s+" "+(a===1?"stopień":(a%10>=2&&a%10<=4&&(a%100<10||a%100>=20))?"stopnie":"stopni"); };
 
 /* ================= DANE ================= */
+/* audyt 29.12: dane z serwisu pogodowego trafiają na ekran – same liczby i zwykły tekst, żadnych znaczników */
+function bezTagow(o,gl){ gl=gl||0; if(typeof o==="string") return o.replace(/[<>&"'`]/g,"").slice(0,200); if(!o||typeof o!=="object"||gl>6) return o;
+  if(Array.isArray(o)){ for(let i=0;i<o.length;i++) if(typeof o[i]!=="number") o[i]=bezTagow(o[i],gl+1); return o; }
+  for(const k of Object.keys(o)) o[k]=bezTagow(o[k],gl+1); return o; }
+const hostRV=h=>/^https:\/\/[\w.-]+\.rainviewer\.com$/.test(String(h||""))?h:"https://tilecache.rainviewer.com";
 async function jfetch(u,ms){ const ac=new AbortController(), to=setTimeout(()=>ac.abort(),ms||15000);
-  try{ const r=await fetch(u,{signal:ac.signal,cache:"no-store",referrerPolicy:"no-referrer",credentials:"omit"}); if(!r.ok) throw new Error("HTTP "+r.status); return await r.json(); } finally{ clearTimeout(to); } }
+  try{ const r=await fetch(u,{signal:ac.signal,cache:"no-store",referrerPolicy:"no-referrer",credentials:"omit"}); if(!r.ok) throw new Error("HTTP "+r.status); const j=await r.json(); return /^https:\/\/api\.open-meteo\.com\//.test(u)?bezTagow(j):j; } finally{ clearTimeout(to); } }
 function urlProg(p){ return "https://api.open-meteo.com/v1/forecast?latitude="+r4(p.lat)+"&longitude="+r4(p.lon)
   +"&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index"
   +"&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,snowfall,weather_code,cloud_cover,visibility,wind_speed_10m,wind_gusts_10m,dew_point_2m,is_day,relative_humidity_2m,pressure_msl,uv_index"
   +"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,uv_index_max"
   +"&timezone=Europe%2FWarsaw&forecast_days=8&wind_speed_unit=kmh"; }
-function cacheGet(){ try{ return JSON.parse(localStorage.getItem(KCACHE)||"null"); }catch(e){ return null; } }
+function cacheGet(){ try{ return bezTagow(JSON.parse(localStorage.getItem(KCACHE)||"null")); }catch(e){ return null; } }
 function cacheSet(o){ try{ localStorage.setItem(KCACHE,JSON.stringify(o)); }catch(e){} }
 const kluczP=p=>r4(p.lat)+","+r4(p.lon);
 let DANE=null, BLAD="", laduje=false;
@@ -344,7 +349,7 @@ async function warstwa(){
     if(w==="radar"){
       const d=await jfetch("https://api.rainviewer.com/public/weather-maps.json",12000); if(C.warstwa!==w) return;
       const fr=((d.radar&&d.radar.past)||[]).slice(-13); if(!fr.length) throw new Error("brak");
-      fr.forEach(f=>{ const l=L.tileLayer(d.host+f.path+"/256/{z}/{x}/{y}/2/1_1.png",{pane:"pogoda",opacity:0,maxNativeZoom:7,maxZoom:11,tileSize:256,attribution:"Radar: RainViewer"}); l.addTo(MAPA); WARSTWY.push(l); KLATKI.push({t:f.time*1000,l}); });
+      fr.forEach(f=>{ const l=L.tileLayer(hostRV(d.host)+f.path+"/256/{z}/{x}/{y}/2/1_1.png",{pane:"pogoda",opacity:0,maxNativeZoom:7,maxZoom:11,tileSize:256,attribution:"Radar: RainViewer"}); l.addTo(MAPA); WARSTWY.push(l); KLATKI.push({t:f.time*1000,l}); });
       leg(`<span>słaby deszcz</span><span class="skala skR"></span><span>ulewa, grad</span>`);
       gotowe(KLATKI.length-1);
     } else if(w==="sat"){
