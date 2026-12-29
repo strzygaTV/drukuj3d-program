@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- audyt 29.12.2026: działają tylko skrypty z plików apki; tekst z internetu (nazwy miejsc, ostrzeżenia) nigdy nie uruchomi kodu -->
-<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.rainviewer.com https://view.eumetsat.int; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.rainviewer.com; font-src 'self' data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#060b1a">
 <title>Pogoda</title>
