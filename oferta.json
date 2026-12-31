@@ -1,5 +1,5 @@
 {
- "aktualizacja": "2026-12-31T02:39:14.352Z",
+ "aktualizacja": "2026-12-31T02:39:36.995Z",
  "filamenty": [
   {
    "id": "mw3bjo8wjq0re",
@@ -125,13 +125,6 @@
    "nazwa": "Petg Green",
    "typ": "PETG",
    "kolor": "#06ab00",
-   "wyk": "standard"
-  },
-  {
-   "id": "mw3etk57m8vab",
-   "nazwa": "Petg White",
-   "typ": "PETG",
-   "kolor": "#ffffff",
    "wyk": "standard"
   },
   {
