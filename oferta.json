@@ -1,5 +1,5 @@
 {
- "aktualizacja": "2026-12-31T02:39:48.966Z",
+ "aktualizacja": "2026-12-31T02:40:38.318Z",
  "filamenty": [
   {
    "id": "mw3bjo8wjq0re",
@@ -20,6 +20,13 @@
    "nazwa": "Pla Matte Blue",
    "typ": "PLA",
    "kolor": "#427bc9",
+   "wyk": "mat"
+  },
+  {
+   "id": "mw3d91pfls1n0",
+   "nazwa": "Petg Black Matte",
+   "typ": "PETG",
+   "kolor": "#000000",
    "wyk": "mat"
   },
   {
