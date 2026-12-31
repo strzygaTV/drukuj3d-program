@@ -1,5 +1,5 @@
 {
- "aktualizacja": "2026-12-23T14:10:58.169Z",
+ "aktualizacja": "2026-12-31T02:39:14.352Z",
  "filamenty": [
   {
    "id": "mw3bjo8wjq0re",
@@ -182,13 +182,6 @@
    "typ": "PLA",
    "kolor": "#ffffff",
    "wyk": "silk"
-  },
-  {
-   "id": "mx09rxbkjwlse",
-   "nazwa": "Pla Black Matte",
-   "typ": "PLA Matte",
-   "kolor": "#000000",
-   "wyk": "mat"
   },
   {
    "id": "mx09ydc3ir2bq",
